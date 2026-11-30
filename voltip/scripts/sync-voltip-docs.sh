@@ -144,8 +144,9 @@ allowed=" ${ALLOWED_COMPONENTS[*]} "
 # Words the user guide does not use. The internal ones follow the interface's own
 # guard (voltip packages/shared/src/i18n/copy.test.ts, docs/frontend.md §8); the
 # colloquial ones are the same register rule (standard, readable written language).
-# Keep both lists in step with that test when it changes.
-ZH_BANNED='核心|边沿|注入|投递|(?<![A-Za-z])LLM|(?<!Qwen3-)ASR|握手|对端|票据|枚举|持久化|状态机|热键|收音'
+# Keep both lists in step with that test when it changes. `MedASR` is the name of Google's
+# medical dictation model, which voltip offers as a local model (2026-11-30).
+ZH_BANNED='核心|边沿|注入|投递|(?<![A-Za-z])LLM|(?<!Qwen3-)(?<!Med)ASR|握手|对端|票据|枚举|持久化|状态机|热键|收音'
 ZH_COLLOQUIAL='还没|没能|免得|搭的|咋|啥|说说|试试|看看'
 EN_BANNED='\binject|(?<![A-Za-z])LLMs?\b|(?<!Qwen3-)\bASR\b|handshake|\bpeers?\b|\btickets?\b|enumerat|persist|state machine|\bhotkeys?\b'
 EN_COLLOQUIAL='\bjust\b(?! now)|\bgonna\b|\bstuff\b'
