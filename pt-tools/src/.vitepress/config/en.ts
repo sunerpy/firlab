@@ -34,13 +34,13 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         ],
       },
       {
-        text: 'RSS and downloads',
+        text: 'Seed boosting and downloads',
         items: [
+          { text: 'Seed boosting', link: '/en/guide/brush' },
           { text: 'Torrent search', link: '/en/guide/torrent-search' },
           { text: 'RSS subscriptions', link: '/en/guide/rss-subscription' },
           { text: 'Filter rules and TV series', link: '/en/guide/filter-rules-tv-series' },
           { text: 'Auto-delete and disk protection', link: '/en/guide/auto-cleanup' },
-          { text: 'Seed boosting', link: '/en/guide/brush' },
           { text: 'Statistics and daily report', link: '/en/guide/user-stats' },
           { text: 'Downloader assistant', link: '/en/guide/downloader-assistant' },
           { text: 'Torrent transfer', link: '/en/guide/torrent-transfer' },
@@ -106,7 +106,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
 export const en = defineConfig({
   lang: 'en-US',
   description:
-    'pt-tools automates private trackers: RSS downloads, seed boosting and IYUU cross-seeding, media library organising, statistics and search across sites, qBittorrent and Transmission management, and a mobile app with ChatOps over QQ and Telegram. Runs in Docker, on Linux and on Windows.',
+    'pt-tools automates private trackers: seed boosting with no RSS setup and IYUU cross-seeding, RSS downloads, media library organising, statistics and search across sites, qBittorrent and Transmission management, and a mobile app with ChatOps over QQ and Telegram. Runs in Docker, on Linux and on Windows.',
 
   themeConfig: {
     nav: [

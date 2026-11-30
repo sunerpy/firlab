@@ -34,13 +34,13 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         ],
       },
       {
-        text: 'RSS 与下载',
+        text: '刷流与下载',
         items: [
+          { text: '刷流任务', link: '/guide/brush' },
           { text: '种子搜索', link: '/guide/torrent-search' },
           { text: 'RSS 订阅', link: '/guide/rss-subscription' },
           { text: '过滤规则与追剧', link: '/guide/filter-rules-tv-series' },
           { text: '自动删种与磁盘保护', link: '/guide/auto-cleanup' },
-          { text: '刷流任务', link: '/guide/brush' },
           { text: '数据统计与每日战报', link: '/guide/user-stats' },
           { text: '下载器助手', link: '/guide/downloader-assistant' },
           { text: '转移做种', link: '/guide/torrent-transfer' },
@@ -106,7 +106,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
 export const zh = defineConfig({
   lang: 'zh-CN',
   description:
-    'pt-tools 是面向 PT 站点的自动化管理工具：RSS 自动下载、刷流与 IYUU 辅种、媒体库整理、多站点统计与搜索、qBittorrent 与 Transmission 管理，手机 App 和 QQ、Telegram 上的 ChatOps。支持 Docker、Linux 和 Windows。',
+    'pt-tools 是面向 PT 站点的自动化管理工具：刷流（不用配置 RSS）与 IYUU 辅种、RSS 自动下载、媒体库整理、多站点统计与搜索、qBittorrent 与 Transmission 管理，手机 App 和 QQ、Telegram 上的 ChatOps。支持 Docker、Linux 和 Windows。',
 
   themeConfig: {
     nav: [
