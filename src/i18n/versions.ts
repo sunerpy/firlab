@@ -51,5 +51,5 @@ export const VOLTIP_RELEASED = '2026-11-10';
 export const LOCKRA_VERSION = 'v0.17.0';
 export const LOCKRA_RELEASED = '2026-11-28';
 
-export const winerVersion = 'v0.0.26';
-export const winerReleased = '2026-11-27';
+export const winerVersion = 'v0.0.27';
+export const winerReleased = '2026-11-30';
