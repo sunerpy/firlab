@@ -34,7 +34,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
         ],
       },
       {
-        text: 'Brushing and downloads',
+        text: 'Seed boosting and downloads',
         items: [
           { text: 'Seed boosting', link: '/en/guide/brush' },
           { text: 'Torrent search', link: '/en/guide/torrent-search' },
