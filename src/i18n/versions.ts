@@ -33,8 +33,8 @@ export const pttoolsReleased = '2026-11-30';
 export const codegraphVersion = 'v0.56.1';
 export const codegraphReleased = '2026-11-27';
 
-export const kiroproviderVersion = 'v3.10.1';
-export const kiroproviderReleased = '2026-11-26';
+export const kiroproviderVersion = 'v3.11.0';
+export const kiroproviderReleased = '2026-12-01';
 
 export const bedrockgatewayVersion = 'v0.21.1';
 export const bedrockgatewayReleased = '2026-11-20';
@@ -48,8 +48,8 @@ export const AGENTLENS_RELEASED = '2026-08-13';
 export const VOLTIP_VERSION = 'v0.3.2';
 export const VOLTIP_RELEASED = '2026-12-01';
 
-export const LOCKRA_VERSION = 'v0.17.0';
-export const LOCKRA_RELEASED = '2026-11-28';
+export const LOCKRA_VERSION = 'v0.18.0';
+export const LOCKRA_RELEASED = '2026-12-01';
 
 export const winerVersion = 'v0.0.27';
 export const winerReleased = '2026-11-30';
