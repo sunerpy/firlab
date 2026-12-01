@@ -58,6 +58,8 @@ export const MARKS = [
   'openai',
   'groq',
   'google',
+  'xai',
+  'mistral',
   'siliconflow',
   'aliyun',
   'deepseek',

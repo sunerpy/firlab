@@ -5,13 +5,14 @@
  * Sources, copied as they are, on their 24 × 24 grids:
  * - Lobe Icons (https://github.com/lobehub/lobe-icons, MIT, Copyright (c) 2023 LobeHub): openai,
  *   groq, aistudio, siliconcloud-color, bailian-color, deepseek-color, ollama and kiro, from
- *   @lobehub/icons-static-svg 1.98.0; the brand colours (`tint`) from @lobehub/icons 6.9.0. kimi,
- *   zhipu-color, volcengine-color, hunyuan-color (its background circle written as a path),
- *   xiaomimimo and openrouter from the repository at commit bcdb7c8, the files the app's provider
- *   cards use, with the brand colours of the same commit (`COLOR_PRIMARY`; black and white ones
- *   leave the tile neutral). The coding agents of the coding scene, codex, opencode and pi, from
- *   commit 7d7d037, mono (Codex's colour file draws a solid tile); their primaries are black or
- *   white, so their tiles stay neutral. Claude Code is named in words (DESIGN.md §10, 2026-10-25).
+ *   @lobehub/icons-static-svg 1.98.0; the brand colours (`tint`) from @lobehub/icons 6.9.0. xai,
+ *   mistral-color (its `gold` written as #FFD700), kimi, zhipu-color, volcengine-color,
+ *   hunyuan-color (its background circle written as a path), xiaomimimo and openrouter from the
+ *   repository at commit bcdb7c8, the files the app's provider cards use, with the brand colours of
+ *   the same commit (`COLOR_PRIMARY`; black and white ones leave the tile neutral). The coding
+ *   agents of the coding scene, codex, opencode and pi, from commit 7d7d037, mono (Codex's colour
+ *   file draws a solid tile); their primaries are black or white, so their tiles stay neutral.
+ *   Claude Code is named in words (DESIGN.md §10, 2026-10-25).
  * - Simple Icons (https://simpleicons.org, CC0 1.0, simple-icons 16.35.0) for the other
  *   applications, with the brand colour the set gives each.
  *
@@ -62,6 +63,23 @@ export const PROVIDER_MARKS: Record<MarkName, Mark> = {
     paths: [
       { d: 'M9.921 4.196H6.328A2.705 2.705 0 003.623 6.9v11.362a2.705 2.705 0 002.705 2.705h11.363a2.705 2.705 0 002.705-2.705v-4.756l1.623-1.113v5.87a4.329 4.329 0 01-4.328 4.328H6.328A4.329 4.329 0 012 18.263V6.901a4.328 4.328 0 014.328-4.329h4.545l-.952 1.624z', evenOdd: true },
       { d: 'M17.82 0c.145 0 .268.104.299.246a7 7 0 001.9 3.484 7 7 0 003.485 1.901c.142.031.246.154.246.3a.308.308 0 01-.246.298A7 7 0 0020.02 8.13a7 7 0 00-1.912 3.535.297.297 0 01-.288.238.297.297 0 01-.288-.238A7 7 0 0015.62 8.13a7 7 0 00-3.535-1.912.297.297 0 01-.238-.288c0-.14.1-.26.238-.288A7 7 0 0015.62 3.73 7.001 7.001 0 0017.521.246.308.308 0 0117.82 0z', evenOdd: true },
+    ],
+  },
+  xai: {
+    title: 'Grok',
+    paths: [
+      { d: 'M6.469 8.776L16.512 23h-4.464L2.005 8.776H6.47zm-.004 7.9l2.233 3.164L6.467 23H2l4.465-6.324zM22 2.582V23h-3.659V7.764L22 2.582zM22 1l-9.952 14.095-2.233-3.163L17.533 1H22z', evenOdd: true },
+    ],
+  },
+  mistral: {
+    title: 'Mistral',
+    tint: '#FA520F',
+    paths: [
+      { d: 'M3.428 3.4h3.429v3.428H3.428V3.4zm13.714 0h3.43v3.428h-3.43V3.4z', fill: '#FFD700' },
+      { d: 'M3.428 6.828h6.857v3.429H3.429V6.828zm10.286 0h6.857v3.429h-6.857V6.828z', fill: '#FFAF00' },
+      { d: 'M3.428 10.258h17.144v3.428H3.428v-3.428z', fill: '#FF8205' },
+      { d: 'M3.428 13.686h3.429v3.428H3.428v-3.428zm6.858 0h3.429v3.428h-3.429v-3.428zm6.856 0h3.43v3.428h-3.43v-3.428z', fill: '#FA500F' },
+      { d: 'M0 17.114h10.286v3.429H0v-3.429zm13.714 0H24v3.429H13.714v-3.429z', fill: '#E10500' },
     ],
   },
   siliconflow: {
