@@ -1,7 +1,7 @@
 {
   "source": "https://github.com/sunerpy/lockra",
-  "commit": "a5c3e9bf0167df1b9b86d21cfee648d57475e70e",
-  "shortCommit": "a5c3e9b",
-  "syncedAt": "2026-12-02T05:47:44Z",
+  "commit": "565efc4882dafef5dad0457607313af2a0aa2d5d",
+  "shortCommit": "565efc4",
+  "syncedAt": "2026-12-02T06:59:31Z",
   "sections": ["guide", "accounts", "transfer", "backup", "security", "reference", "zh", "passwords"]
 }
