@@ -47,6 +47,9 @@ const gap = lang === 'en' ? ' ' : '';
 // release". There is no `aggregateRating` and no `review` on any of them — see
 // `i18n/schema.ts` for why that is permanent and not an oversight.
 //
+// `sameAs` is the product's repository, the one address that names it beyond this
+// site, so a search engine can tie the card to the project people link to.
+//
 // The nodes carry no `@id`, unlike their product-page counterparts: giving them
 // the product IRI would put two `description`s on one IRI (the tagline here, the
 // full lede there). An anonymous node inside the list says "this list contains a
@@ -71,6 +74,7 @@ const structuredData = [
         description: product.tagline[lang],
         author: { '@id': PERSON_ID },
         url: new URL(productHref(lang, product), site).href,
+        sameAs: [product.repo],
         ...(product.version
           ? { softwareVersion: product.version.replace(/^v/, ''), offers: FREE_OFFER }
           : {}),
