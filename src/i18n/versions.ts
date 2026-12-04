@@ -30,8 +30,8 @@
 export const pttoolsVersion = 'v1.3.1';
 export const pttoolsReleased = '2026-12-03';
 
-export const codegraphVersion = 'v0.56.3';
-export const codegraphReleased = '2026-12-03';
+export const codegraphVersion = 'v0.57.0';
+export const codegraphReleased = '2026-12-04';
 
 export const kiroproviderVersion = 'v3.11.0';
 export const kiroproviderReleased = '2026-12-01';
