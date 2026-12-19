@@ -41,6 +41,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
           { text: 'RSS subscriptions', link: '/en/guide/rss-subscription' },
           { text: 'Filter rules and TV series', link: '/en/guide/filter-rules-tv-series' },
           { text: 'Auto-delete and disk protection', link: '/en/guide/auto-cleanup' },
+          { text: 'Ratio guard', link: '/en/guide/ratio-guard' },
           { text: 'Statistics and daily report', link: '/en/guide/user-stats' },
           { text: 'Downloader assistant', link: '/en/guide/downloader-assistant' },
           { text: 'Torrent transfer', link: '/en/guide/torrent-transfer' },
@@ -120,7 +121,7 @@ export const en = defineConfig({
         text: 'Sites and downloads',
         link: '/en/sites',
         activeMatch:
-          '^/en/(sites|guide/(get-cookie-apikey|browser-extension|site-login-monitoring|cookiecloud|request-new-site|torrent-search|rss-subscription|filter-rules-tv-series|auto-cleanup|brush|user-stats|downloader-assistant|torrent-transfer|reseed))',
+          '^/en/(sites|guide/(get-cookie-apikey|browser-extension|site-login-monitoring|cookiecloud|request-new-site|torrent-search|rss-subscription|filter-rules-tv-series|auto-cleanup|ratio-guard|brush|user-stats|downloader-assistant|torrent-transfer|reseed))',
       },
       { text: 'Media', link: '/en/guide/media-subscribe', activeMatch: '^/en/guide/media-' },
       {
