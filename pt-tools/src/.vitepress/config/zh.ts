@@ -41,6 +41,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
           { text: 'RSS 订阅', link: '/guide/rss-subscription' },
           { text: '过滤规则与追剧', link: '/guide/filter-rules-tv-series' },
           { text: '自动删种与磁盘保护', link: '/guide/auto-cleanup' },
+          { text: '分享率保护', link: '/guide/ratio-guard' },
           { text: '数据统计与每日战报', link: '/guide/user-stats' },
           { text: '下载器助手', link: '/guide/downloader-assistant' },
           { text: '转移做种', link: '/guide/torrent-transfer' },
@@ -120,7 +121,7 @@ export const zh = defineConfig({
         text: '站点与下载',
         link: '/sites',
         activeMatch:
-          '^/(sites|guide/(get-cookie-apikey|browser-extension|site-login-monitoring|cookiecloud|request-new-site|torrent-search|rss-subscription|filter-rules-tv-series|auto-cleanup|brush|user-stats|downloader-assistant|torrent-transfer|reseed))',
+          '^/(sites|guide/(get-cookie-apikey|browser-extension|site-login-monitoring|cookiecloud|request-new-site|torrent-search|rss-subscription|filter-rules-tv-series|auto-cleanup|ratio-guard|brush|user-stats|downloader-assistant|torrent-transfer|reseed))',
       },
       { text: '媒体', link: '/guide/media-subscribe', activeMatch: '^/guide/media-' },
       {
