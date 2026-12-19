@@ -27,8 +27,8 @@
  * the two.
  */
 
-export const pttoolsVersion = 'v1.4.0';
-export const pttoolsReleased = '2026-12-17';
+export const pttoolsVersion = 'v1.5.0';
+export const pttoolsReleased = '2026-12-19';
 
 export const codegraphVersion = 'v0.57.1';
 export const codegraphReleased = '2026-12-09';
@@ -51,5 +51,5 @@ export const VOLTIP_RELEASED = '2026-12-03';
 export const LOCKRA_VERSION = 'v0.18.2';
 export const LOCKRA_RELEASED = '2026-12-02';
 
-export const winerVersion = 'v0.0.27';
-export const winerReleased = '2026-11-30';
+export const winerVersion = 'v0.0.29';
+export const winerReleased = '2026-12-19';
