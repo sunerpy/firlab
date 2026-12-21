@@ -31,6 +31,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
       { text: 'Local recognition', link: '/recognition/local' },
       { text: 'Cloud services', link: '/recognition/cloud' },
       { text: 'Provider setup', link: '/recognition/providers' },
+      { text: 'Free AI polish with Groq', link: '/recognition/groq' },
       { text: 'Self-hosted recognition', link: '/recognition/self-host' },
       { text: 'AI polish and presets', link: '/recognition/polish' },
       { text: 'Scenes', link: '/recognition/scenes' },
