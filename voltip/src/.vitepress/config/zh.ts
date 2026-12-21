@@ -31,6 +31,7 @@ const sidebar: DefaultTheme.SidebarItem[] = [
       { text: '本地识别', link: '/zh/recognition/local' },
       { text: '云端服务', link: '/zh/recognition/cloud' },
       { text: '服务商设置', link: '/zh/recognition/providers' },
+      { text: '免费使用 Groq 润色', link: '/zh/recognition/groq' },
       { text: '自建识别服务', link: '/zh/recognition/self-host' },
       { text: 'AI 润色与预设', link: '/zh/recognition/polish' },
       { text: '场景', link: '/zh/recognition/scenes' },
