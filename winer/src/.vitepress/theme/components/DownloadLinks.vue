@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * The two ways to get the Windows installer, on the home hero and atop the install page
- * (theme/index.ts). The first reads Cloudflare and saves the installer only once its SHA-256
+ * (theme/index.ts). The first reads download.firlab.app and saves the installer only once its SHA-256
  * matches, or else goes to GitHub (download.ts); the second goes to GitHub directly. Nothing is
  * requested until one is chosen, and without JavaScript the GitHub link still works.
  */
@@ -22,16 +22,16 @@ const copy = computed(() =>
         title: 'Download winer',
         download: 'Download for Windows',
         github: 'Download from GitHub',
-        idle: 'Downloads from Cloudflare and checks the SHA-256. If either fails, it switches to GitHub.',
-        manifest: 'Checking the latest version on Cloudflare…',
-        installer: 'Downloading the Windows installer from Cloudflare…',
+        idle: 'Downloads from download.firlab.app and checks the SHA-256. If either fails, it switches to GitHub.',
+        manifest: 'Checking the latest version on download.firlab.app…',
+        installer: 'Downloading the Windows installer from download.firlab.app…',
         verify: 'Checking the installer’s SHA-256…',
         ready: 'Integrity checked (SHA-256). Check your browser’s downloads for the installer.',
         release: 'Checking the latest release on GitHub…',
         file: 'Downloading from GitHub. Check your browser’s downloads for the installer.',
         page: 'Opening the release page on GitHub…',
-        network: 'Cloudflare is not available right now. ',
-        check: 'The Cloudflare download did not pass its check. ',
+        network: 'download.firlab.app is not available right now. ',
+        check: 'The download from download.firlab.app did not pass its check. ',
         choice: '',
         unavailable: 'Your browser could not save the installer. Choose Download from GitHub.',
       }
@@ -39,16 +39,16 @@ const copy = computed(() =>
         title: '下载 winer',
         download: '下载 Windows 版',
         github: '从 GitHub 下载',
-        idle: '优先从 Cloudflare 下载并校验 SHA-256，下载或校验失败时自动改用 GitHub。',
-        manifest: '正在从 Cloudflare 获取最新版本…',
-        installer: '正在从 Cloudflare 下载 Windows 安装包…',
+        idle: '优先从 download.firlab.app 下载并校验 SHA-256，下载或校验失败时自动改用 GitHub。',
+        manifest: '正在从 download.firlab.app 获取最新版本…',
+        installer: '正在从 download.firlab.app 下载 Windows 安装包…',
         verify: '正在校验安装包的 SHA-256…',
         ready: '完整性校验通过（SHA-256），请在浏览器的下载列表中查看安装包。',
         release: '正在从 GitHub 获取最新版本…',
         file: '正在从 GitHub 下载，请在浏览器的下载列表中查看安装包。',
         page: '正在打开 GitHub 发布页…',
-        network: '暂时无法从 Cloudflare 下载。',
-        check: 'Cloudflare 的下载未通过校验。',
+        network: '暂时无法从 download.firlab.app 下载。',
+        check: '从 download.firlab.app 下载的文件未通过校验。',
         choice: '',
         unavailable: '浏览器无法保存安装包，请选择「从 GitHub 下载」。',
       },
