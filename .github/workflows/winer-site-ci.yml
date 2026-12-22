@@ -43,6 +43,10 @@ jobs:
         working-directory: winer
         run: pnpm install --frozen-lockfile
 
+      - name: Test the Windows download and fallback without network access
+        working-directory: winer
+        run: node --experimental-strip-types --test scripts/download.test.mjs
+
       - name: Build
         working-directory: winer
         run: pnpm build

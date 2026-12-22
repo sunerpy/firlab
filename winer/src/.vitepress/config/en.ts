@@ -56,7 +56,8 @@ export const en = defineConfig({
       {
         text: 'More',
         items: [
-          { text: 'Downloads', link: `${REPO}/releases` },
+          { text: 'Download for Windows', link: '/en/guide/install#download' },
+          { text: 'GitHub Releases', link: `${REPO}/releases/latest` },
           { text: 'Changelog', link: `${REPO}/blob/main/CHANGELOG.md` },
           { text: 'Report a problem', link: `${REPO}/issues` },
           { text: 'FirLab', link: 'https://firlab.app/en/' },

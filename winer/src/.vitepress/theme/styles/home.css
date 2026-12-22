@@ -27,6 +27,30 @@
   justify-content: flex-start;
 }
 
+/* The two download sources are the primary actions. Keep the frontmatter's guide,
+ * quick start and repository links together as a quieter second row. */
+.VPHome .VPHero .wn-download + .actions {
+  padding-top: 10px;
+  column-gap: 8px;
+}
+
+.VPHome .VPHero .wn-download + .actions .VPButton.medium {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--wn-ink-700);
+  line-height: 30px;
+  text-decoration: underline;
+  text-decoration-color: var(--wn-link-line);
+  text-underline-offset: 3px;
+}
+
+.VPHome .VPHero .wn-download + .actions .VPButton.medium:hover {
+  color: var(--wn-ink-900);
+  text-decoration-color: currentColor;
+}
+
 .VPHome .VPHero .name {
   letter-spacing: -0.02em;
 }
@@ -54,6 +78,23 @@ html .VPHome .VPHero {
   html .VPHome .VPHero {
     padding-top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + 64px);
     padding-bottom: 88px;
+  }
+}
+
+/* Leave the two download paths and the guide links within reach on a narrow phone. */
+@media (max-width: 479px) {
+  html .VPHome .VPHero {
+    padding-top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + 24px);
+  }
+
+  .VPHome .VPHero .text {
+    font-size: 27px;
+    line-height: 1.2;
+  }
+
+  .VPHome .VPHero .tagline {
+    font-size: 16px;
+    line-height: 1.55;
   }
 }
 
