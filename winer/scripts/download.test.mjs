@@ -64,6 +64,7 @@ test('verifies the complete file, using the versioned Cloudflare URL and no cred
     assert.equal(options.credentials, 'omit');
     assert.equal(options.redirect, 'manual');
     assert.equal(options.referrerPolicy, 'no-referrer');
+    assert.equal(options.cache, 'no-store');
   }
   assert.equal(result.kind, 'ready');
   assert.equal(result.name, file);
@@ -193,11 +194,58 @@ test('never saves a file with the wrong checksum, and follows no redirect', asyn
   assert.deepEqual(installer.urls, [cdn + '/latest.json', installerUrl, githubApi]);
 });
 
+test('treats an opaque redirect as a redirect, not as Cloudflare being down', async () => {
+  // Under redirect: 'manual' a browser reports a redirect as type 'opaqueredirect' with status 0,
+  // which Node's fetch never returns, so the test sets that type on an error response (status 0).
+  const opaque = () => Object.defineProperty(Response.error(), 'type', { value: 'opaqueredirect' });
+  assert.equal(opaque().status, 0);
+
+  const manifest = await run(opaque());
+  assert.equal(manifest.result.reason, 'check');
+  assert.equal(manifest.result.url, toGitHubApi);
+  assert.deepEqual(manifest.urls, [cdn + '/latest.json', githubApi]);
+
+  const installer = await run(Response.json(source), opaque());
+  assert.equal(installer.result.reason, 'check');
+  assert.equal(installer.result.url, toGitHubApi);
+  assert.deepEqual(installer.urls, [cdn + '/latest.json', installerUrl, githubApi]);
+});
+
 test('refuses an installer far larger than winer ships', async () => {
   const huge = new Response(body, { headers: { 'content-length': String(129 * 1024 * 1024) } });
   const { result, urls } = await run(Response.json(source), huge);
   assert.equal(result.reason, 'check');
   assert.deepEqual(urls, [cdn + '/latest.json', installerUrl, githubApi]);
+});
+
+test('stops reading a streamed installer without a content-length once it passes the limit', async () => {
+  // 20 chunks of 8 MiB (160 MiB, over the 128 MiB limit) whose hash the manifest carries, so only
+  // the size limit keeps this file from being saved.
+  const chunk = new Uint8Array(8 * 1024 * 1024).fill(1);
+  const parts = 20;
+  const hash = createHash('sha256');
+  for (let part = 0; part < parts; part++) hash.update(chunk);
+  let sent = 0;
+  let cancelled = false;
+  const streamed = new Response(
+    new ReadableStream({
+      pull(controller) {
+        controller.enqueue(chunk);
+        if (++sent === parts) controller.close();
+      },
+      cancel() {
+        cancelled = true;
+      },
+    }),
+  );
+  assert.equal(streamed.headers.get('content-length'), null);
+  const { result, urls } = await run(Response.json({ ...source, sha256: hash.digest('hex') }), streamed);
+  assert.equal(result.kind, 'fallback');
+  assert.equal(result.reason, 'check');
+  assert.equal(result.url, toGitHubApi);
+  assert.deepEqual(urls, [cdn + '/latest.json', installerUrl, githubApi]);
+  assert.ok(cancelled);
+  assert.ok(sent < parts);
 });
 
 test('without Web Crypto nothing is read from Cloudflare', async (t) => {

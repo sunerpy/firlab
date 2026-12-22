@@ -76,10 +76,13 @@ pages (`theme/index.ts` matches `guide/install.md` and `en/guide/install.md`), w
 `https://download.firlab.app/winer/latest.json` (winer's `.github/scripts/mirror_r2.py` writes it)
 and accepts it only with a top-level `sha256` and a `windows-x86_64` URL of exactly
 `https://download.firlab.app/winer/v<version>/winer_<version>_x64-setup.exe`; it then saves the
-installer only once its SHA-256 matches. Anything else goes to GitHub: the same version's asset when
-only the installer transfer failed, otherwise the asset the GitHub API names as latest, or the
-release page. The bucket's CORS allows `https://firlab.app` only, so a local preview always takes
-the GitHub path. Pages that link to it use `/guide/install#download` and the button's own words.
+installer only once its SHA-256 matches the manifest's. That is an integrity check: the hash and the
+installer come from the same bucket, so a match shows the file arrived intact as the mirror's
+manifest describes it, not who built it; the installed app verifies each update's signature
+separately. Anything else goes to GitHub: the same version's asset when only the installer
+transfer failed, otherwise the asset the GitHub API names as latest, or the release page. The
+bucket's CORS allows `https://firlab.app` only, so a local preview always takes the GitHub path.
+Pages that link to it use `/guide/install#download` and the button's own words.
 
 ```sh
 node --experimental-strip-types --test scripts/download.test.mjs   # offline, as CI runs it
