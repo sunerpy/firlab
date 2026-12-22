@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** Two short facts between the tagline and the buttons: where winer runs, and how it works. */
+/** Two short facts below the hero actions: where winer runs, and how it works. */
 import { computed } from 'vue';
 import { useData } from 'vitepress';
 import type { Home } from '../data/home-schema';

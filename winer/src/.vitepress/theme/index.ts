@@ -6,7 +6,7 @@
  * (scripts/sync-winer-docs.sh, ALLOWED_COMPONENTS) rejects any other tag.
  */
 import DefaultTheme from 'vitepress/theme-without-fonts';
-import type { Theme } from 'vitepress';
+import { useData, type Theme } from 'vitepress';
 import { h } from 'vue';
 
 import './styles/fonts.css';
@@ -14,6 +14,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/home.css';
 
+import DownloadLinks from './components/DownloadLinks.vue';
 import HeroFacts from './components/HeroFacts.vue';
 import HeroVisual from './components/HeroVisual.vue';
 import HomeIndex from './components/HomeIndex.vue';
@@ -27,11 +28,17 @@ import { useSidebarGroups } from './sidebar-groups';
 
 export default {
   extends: DefaultTheme,
-  Layout: () =>
-    h(DefaultTheme.Layout, null, {
-      'home-hero-info-after': () => h(HeroFacts),
+  Layout: () => {
+    const { page } = useData();
+    const download = () => h(DownloadLinks, { key: page.value.relativePath });
+    return h(DefaultTheme.Layout, null, {
+      'home-hero-info-after': download,
+      'home-hero-actions-after': () => h(HeroFacts),
       'home-hero-image': () => h(HeroVisual),
-    }),
+      'doc-before': () =>
+        /^(en\/)?guide\/install\.md$/.test(page.value.relativePath) ? download() : null,
+    });
+  },
   setup() {
     useSearchButtonLabel();
     useSidebarGroups();

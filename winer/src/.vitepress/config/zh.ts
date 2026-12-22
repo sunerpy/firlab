@@ -56,7 +56,8 @@ export const zh = defineConfig({
       {
         text: '更多',
         items: [
-          { text: '下载与发布', link: `${REPO}/releases` },
+          { text: '下载 Windows 版', link: '/guide/install#download' },
+          { text: 'GitHub 发布页', link: `${REPO}/releases/latest` },
           { text: '更新日志', link: `${REPO}/blob/main/CHANGELOG.md` },
           { text: '反馈问题', link: `${REPO}/issues` },
           { text: 'FirLab', link: 'https://firlab.app' },

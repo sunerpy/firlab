@@ -68,6 +68,23 @@ pnpm preview
 A local sync from an uncommitted winer tree marks the footer commit `-dirty`; do not commit that
 state here.
 
+## The download block
+
+`src/.vitepress/theme/components/DownloadLinks.vue` sits on both home pages and above both install
+pages (`theme/index.ts` matches `guide/install.md` and `en/guide/install.md`), with the anchor
+`#download` that the 更多 menu links to. Its 下载 Windows 版 / Download for Windows button reads
+`https://download.firlab.app/winer/latest.json` (winer's `.github/scripts/mirror_r2.py` writes it)
+and accepts it only with a top-level `sha256` and a `windows-x86_64` URL of exactly
+`https://download.firlab.app/winer/v<version>/winer_<version>_x64-setup.exe`; it then saves the
+installer only once its SHA-256 matches. Anything else goes to GitHub: the same version's asset when
+only the installer transfer failed, otherwise the asset the GitHub API names as latest, or the
+release page. The bucket's CORS allows `https://firlab.app` only, so a local preview always takes
+the GitHub path. Pages that link to it use `/guide/install#download` and the button's own words.
+
+```sh
+node --experimental-strip-types --test scripts/download.test.mjs   # offline, as CI runs it
+```
+
 ## Design
 
 `DESIGN.md` §16 records what this sub-site changes from the pt-tools site (§12), whose palette,

@@ -1292,6 +1292,19 @@ winer's demo client so no real player appears, the light theme on a light page a
 dark one. The phone overlay the pt-tools component carried is gone. The two text-and-evidence
 splits show the history page and the rating settings the same way.
 
+**Download: two sources, verified before saving (2026-12-22).** The hero and the top of the
+install page (`#download`, in both languages) carry `DownloadLinks.vue` in place of a link to
+GitHub's release list: 「下载 Windows 版」 as the primary button, 「从 GitHub 下载」 as the
+secondary one, and one status line under them. The frontmatter's actions (安装, 快速开始, GitHub)
+drop to a quieter row of underlined links below, the facts after them, so the two download paths
+are what the hero leads with; on a 375 px phone the facts still end above the fold. The primary
+button reads winer's R2 mirror (`download.firlab.app/winer/latest.json`, then the versioned
+installer) only when pressed, checks the installer's SHA-256 against the manifest in the browser,
+and saves it only on a match; anything it cannot read or verify sends the reader to GitHub, never
+to a link it has not checked (`theme/download.ts`, tested offline by `scripts/download.test.mjs`).
+The 更多 menu gains 「下载 Windows 版」 (to `#download`) and 「GitHub 发布页」. No request is made
+while a page renders, and nothing is counted.
+
 **Verified 2026-10-06 (local preview with GitHub Pages' lookup rules, Chrome).** On the main site
 and `dist/winer/` assembled the way `deploy.yml` assembles them: at 1280 × 800, 1440 × 900 and
 375 × 812 the headline, both facts and the Install button end above the fold in both languages
