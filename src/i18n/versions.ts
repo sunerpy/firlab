@@ -33,8 +33,8 @@ export const pttoolsReleased = '2026-12-27';
 export const codegraphVersion = 'v0.59.0';
 export const codegraphReleased = '2026-12-25';
 
-export const kiroproviderVersion = 'v3.12.0';
-export const kiroproviderReleased = '2026-12-25';
+export const kiroproviderVersion = 'v3.12.1';
+export const kiroproviderReleased = '2026-12-28';
 
 export const bedrockgatewayVersion = 'v0.24.0';
 export const bedrockgatewayReleased = '2026-12-24';
