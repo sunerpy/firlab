@@ -857,6 +857,17 @@ trademark guidelines, read 2026-10-25) allow a plain-text statement that a produ
 Code and require written permission for any other use of its name or logo, so it is named in the
 group's words.
 
+**Voltip 0.4.0 and the keyboard home page (2026-12-30).** The product card on FirLab shows
+the shipped black mark on its white tile in both themes. The four screenshots come from
+`voltip/src/public/screens/home-{zh,en}-{light,dark}.webp`. On each capture update, copy them to
+the corresponding `public/screens/voltip-{zh,en}-{light,dark}.webp` files and check both languages.
+
+On the Voltip site, `HomeV3` puts Download, Try and the 80-second film on the first screen.
+A click plays the film inside its cover. Navigation and scrolling remain available. A narrow
+phone in portrait gets the upright cut. Rotating the phone keeps the same video and position.
+The black key runs a separate dictation example with a recorded waveform. Starting the film
+stops that example. The guide keeps chapter times and the previous tutorial anchors.
+
 ## 11. Product documentation inside firlab.app: firlab.app/lockra
 
 `lockra/` is the §10 site for a second product, published under a path of this site instead of

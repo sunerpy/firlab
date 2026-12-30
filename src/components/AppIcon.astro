@@ -2,9 +2,8 @@
 import type { ProductId } from '../i18n/products';
 
 /**
- * AppIcon — each product's app icon, drawn inline: one SVG on the shipped icons'
- * 100-unit grid, navy tile included, so the site makes no image request for it and
- * the icon is crisp at every size.
+ * AppIcon draws each product's mark and tile inline on a 100-unit grid.
+ * The icon stays crisp at every size without an extra image request.
  *
  * The geometry and colours are lifted from the shipped icons, so the card on this
  * site and the icon in the reader's dock are the same picture:
@@ -15,8 +14,8 @@ import type { ProductId } from '../i18n/products';
  *              paper version is for dark surfaces, but an app icon is the ink one
  *   AgentLens  AgentLens src-tauri/icons/source/icon.svg — a plateless hexagon,
  *              set on the tile at 72% so it sits like the others
- *   Voltip     voltip packages/ui/src/components/Logo.tsx: 「声波光标」, three white sound bars
- *              running into a cyan text cursor, the cursor's gradient flattened to its cyan
+ *   Voltip     voltip/src/public/voltip-logo.svg, the app's two black outlines on its
+ *              white tile, scaled from the original 1024-unit canvas
  *   Lockra     lockra apps/desktop/src-tauri/icons/icon.svg (written by lockra's
  *              scripts/logo/sources.py; 晶核 · 澄空, the owner's choice of 2026-12-01): a blue
  *              shackle behind a squircle of frosted glass, the core lit at its centre, on a pale
@@ -63,7 +62,8 @@ const NAVY = '#0B1220';
 const PALE = '#E7EDF5';
 const ORANGE = '#F97316';
 const WHITE = '#FFFFFF';
-const CYAN = '#22D3EE';
+// The app's 232-unit corner radius on this component's 100-unit grid.
+const tileRadius = product === 'voltip' ? (232 * 100) / 1024 : 22;
 const TEAL = '#14B8A6';
 const GREEN = '#34D399';
 const SLATE = '#64748B';
@@ -119,15 +119,15 @@ const PTTOOLS_SEED =
         <rect
           width="100"
           height="100"
-          rx="22"
-          fill={product === 'lockra' ? `url(#${lk}tile)` : NAVY}
+          rx={tileRadius}
+          fill={product === 'lockra' ? `url(#${lk}tile)` : product === 'voltip' ? WHITE : NAVY}
         />
         <rect
           x="0.5"
           y="0.5"
           width="99"
           height="99"
-          rx="21.5"
+          rx={tileRadius - 0.5}
           stroke="var(--tile-edge)"
           stroke-width="1"
         />
@@ -288,12 +288,10 @@ const PTTOOLS_SEED =
 
   {
     product === 'voltip' && (
-      <>
-        <rect x="23.83" y="39.26" width="8.2" height="21.48" rx="4.1" fill={WHITE} />
-        <rect x="36.72" y="29.49" width="8.2" height="41.02" rx="4.1" fill={WHITE} />
-        <rect x="49.61" y="35.35" width="8.2" height="29.3" rx="4.1" fill={WHITE} />
-        <rect x="69.14" y="22.66" width="7.03" height="54.69" rx="3.52" fill={CYAN} />
-      </>
+      <g transform="scale(0.09765625) translate(18 19) scale(0.963)" fill="#000000">
+        <path d="M131 590 C87 581 84 539 110 488 C167 376 282 281 371 282 C477 283 505 369 470 498 C448 581 410 698 451 698 C491 698 611 561 700 411 L775 453 C675 634 537 843 391 843 C265 843 250 722 284 566 C307 462 335 413 311 413 C276 413 220 507 199 547 C182 578 160 596 131 590Z" />
+        <path d="M687 434 C744 347 779 278 740 252 C701 225 644 289 654 348 C668 432 798 444 896 377 C943 345 966 388 934 430 C843 550 597 535 580 369 C567 246 668 139 780 168 C886 195 867 315 765 471Z" />
+      </g>
     )
   }
 
