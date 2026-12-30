@@ -7,11 +7,15 @@
  *
  * Chinese stays on the system faces (PingFang SC, Microsoft YaHei, Noto Sans SC):
  * one CJK web font weight is several megabytes even subset, which would spend the
- * page's whole budget on a typeface (firlab/DESIGN.md §1 "Type").
+ * page's whole budget on a typeface (firlab/DESIGN.md §1 "Type"). The one exception is the Chinese
+ * home page's headings, `Voltip Heading`: Noto Sans SC with the few characters they use, about
+ * 40 KB, made during the build (config/heading-font.ts) and fetched only where a page sets a Chinese
+ * character in it.
  *
  * `Punctuation SC` is VitePress's own trick, copied from its fonts.css: quotes,
  * dashes and the ellipsis come from the CJK face, so Chinese text keeps full-width
- * punctuation even though a Latin face comes first in the stack.
+ * punctuation even though a Latin face comes first in the stack. Only Chinese pages use it
+ * (styles/tokens.css).
  */
 @import '@fontsource-variable/instrument-sans/index.css';
 @import '@fontsource-variable/jetbrains-mono/index.css';
@@ -42,4 +46,12 @@
   font-weight: 700;
   src: local('PingFang SC Semibold'), local('Noto Sans CJK SC Bold'), local('Microsoft YaHei Bold');
   unicode-range: U+201C, U+201D, U+2018, U+2019, U+2E3A, U+2014, U+2013, U+2026, U+00B7, U+007E, U+002F;
+}
+
+@font-face {
+  font-family: 'Voltip Heading';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/generated/heading-sc.woff2') format('woff2');
+  unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF;
 }

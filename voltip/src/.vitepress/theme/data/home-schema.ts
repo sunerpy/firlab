@@ -7,14 +7,15 @@
  * missing or misspelt field fails the build instead of rendering an empty band.
  * voltip's `docs/site/README.md` documents the same fields for authors.
  *
- * Two layouts are accepted while the pages move from one to the other. The 2026-09 layout
- * (`HomeV1`: a capture of the app beside the hero, then the feature index, the steps and
- * three text-and-proof splits) and the 2026-10 layout (`HomeV2`, design A of 2026-10-22:
- * a dictation scene beside the hero, then bands of before-and-after examples, presets,
- * recognition modes, the phone, platforms and questions). A page carrying `scene` is
- * checked against the second, any other page against the first; each is strict, so a
- * page cannot mix the two.
+ * Three layouts are accepted, so the site can be published before the pages move to a new one
+ * and an older page still builds: `HomeV1` (a capture of the app beside the hero, a feature index
+ * and three text-and-proof splits), `HomeV2` (a dictation beside the hero, then bands of examples,
+ * presets and recognition modes) and `HomeV3` (the keyboard, then one band after another). A page
+ * carrying `take` is checked against the third, one carrying `scene` against the second, any other
+ * against the first; each is strict, so a page cannot mix them.
  */
+
+import { VOICES, type VoiceName } from '../keyboard/voice';
 
 export type Status = 'available' | 'building' | 'planned';
 export const STATUSES: readonly Status[] = ['available', 'building', 'planned'];
@@ -149,7 +150,7 @@ export interface Term {
   text: string;
 }
 
-// ---- The 2026-09 layout ------------------------------------------------------------------
+// ---- The first layout -------------------------------------------------------------------
 
 export interface Visual {
   home: Shot;
@@ -206,7 +207,7 @@ export interface HomeV1 {
   };
 }
 
-// ---- The 2026-10 layout -------------------------------------------------------------------
+// ---- The scene layout -------------------------------------------------------------------
 // Text fields marked "inline" may carry ~~struck words~~, [a link](/path) and line breaks
 // (components/inline.ts); everything else is plain text.
 
@@ -313,7 +314,7 @@ export interface Mode {
   label: string;
   badge?: string;
   title: string;
-  /** No longer drawn (2026-10-24: the modes became one comparison table); still accepted so a page
+  /** No longer drawn, since the modes are one comparison table; still accepted so a page
    *  written for the earlier cards builds. */
   flow?: { from: string; to: string; icon: IconName; local: boolean };
   assure: string;
@@ -421,11 +422,184 @@ export interface HomeV2 {
   closer: Closer;
 }
 
-export type Home = HomeV1 | HomeV2;
+// ---- The keyboard layout ------------------------------------------------------------------
+// Text fields marked "inline" are as in the layout before it. A `title` may carry `|` where its
+// line may break. Every picture of the overlay leaves the waveform out; `wave` names what the take
+// was for, and the page draws the app's waveform in that colour in its place.
 
-/** Whether a page uses the 2026-10 layout. */
+export const WAVES = ['talk', 'translate', 'ask'] as const;
+export type WaveName = (typeof WAVES)[number];
+
+/** A picture of the overlay. With `wave` it is a take in progress. */
+export interface Overlay extends Img {
+  wave?: WaveName;
+}
+
+/** The demonstration the main key starts: one real dictation, word by word. */
+export interface TakeDemo {
+  /** Which recording moves the waveform and the keys (theme/keyboard/voice.ts). */
+  voice: VoiceName;
+  /** The overlay while speaking: what shows before the demonstration runs. */
+  still: Overlay;
+  /** The same overlay after each word and, last, with the inserted text: frames of `still`'s size
+   *  under each other, 12 px apart, with `at` the second each one is shown from. The last frame
+   *  follows the recording and has no time. */
+  frames: { src: string; dark: string; at: number[] };
+  /** The main key's name, read out by a screen reader. */
+  key: string;
+  /** The words under the key: before it runs, while it runs and once it is over. */
+  hints: { start: string; stop: string; again: string };
+  caption: string;
+}
+
+/** What was said beside what was written. */
+export interface Tidied {
+  /** inline: the words said, with what polish dropped struck through. */
+  said: string;
+  written: string;
+}
+
+export interface PolishBand extends Tidied {
+  title: string;
+  intro: string;
+  labels: { said: string; written: string };
+  /** What was struck, counted, and what was kept. */
+  tally: string;
+  examples: (Tidied & { where: string })[];
+  /** inline */
+  note?: string;
+}
+
+/** The film. A file the site does not have yet leaves the band out, or the poster to the site's
+ *  own picture (config/film.ts). */
+export interface Film {
+  title: string;
+  src: string;
+  poster?: string;
+  /** The cut for a phone held upright. */
+  portrait?: { src: string; poster?: string };
+  /** The button over the poster, the link in the hero and the line under the film. */
+  play: string;
+  link: string;
+  caption: string;
+  /** What the reader is told when the file does not load. */
+  failed: string;
+}
+
+export interface SceneWords {
+  /** The key that leads to the scene. */
+  name: string;
+  title: string;
+  text: string;
+}
+
+/** A take in two pictures: while speaking and after inserting. */
+export interface SceneTake extends SceneWords {
+  /** inline */
+  said: string;
+  live: Overlay;
+  done: Overlay;
+}
+
+/** One scene at a time on a wide screen, a plain list elsewhere. */
+export interface SceneBand {
+  label: string;
+  labels: { live: string; done: string };
+  ask: SceneWords & { cases: { label: string; selection: string; code?: boolean; done: Overlay }[] };
+  translate: SceneTake;
+  agents: SceneTake;
+  themes: SceneWords & { items: { name: string; image: Img }[] };
+}
+
+/** Prompts spoken to coding agents. `list` follows `written` as numbered lines. */
+export interface PromptBand {
+  title: string;
+  intro: string;
+  labels: { said: string };
+  /** `written` may carry `code` marks. */
+  examples: { said: string; label: string; written: string; list?: string[] }[];
+  columns: { title: string; text: string; apps?: SceneApp[]; link?: string; linkText?: string }[];
+  note?: string;
+}
+
+export interface WayBand {
+  title: string;
+  /** The tabs' name for a screen reader. */
+  label: string;
+  /** Describes the picture of the keys. */
+  alt: string;
+  items: { name: string; way: WaveName; text: string; done: Overlay }[];
+  /** inline */
+  note?: string;
+}
+
+export interface OutputBand {
+  title: string;
+  intro: string;
+  label: string;
+  saidLabel: string;
+  said: string;
+  outputs: { name: string; label: string; text: string; lang?: string }[];
+  scenes: { title: string; text: string; apps: SceneApp[] }[];
+  note?: string;
+}
+
+/** Three ways to recognise speech, compared line by line. */
+export interface CompareBand {
+  title: string;
+  intro: string;
+  columns: { name: string; tag?: string }[];
+  rows: { name: string; cells: string[] }[];
+  vendors: { title: string; items: Chip[] };
+  /** inline */
+  note?: string;
+}
+
+export interface PhoneBand {
+  title: string;
+  intro: string;
+  image: Img;
+  /** In its place on a phone, where the words in `image` would be too small to read. */
+  narrow?: Img;
+  caption: string;
+  /** `text` is inline. */
+  items: { title: string; text: string }[];
+}
+
+export interface InstallBand {
+  title: string;
+  cards: { name: string; lines: string[] }[];
+  /** inline */
+  note?: string;
+}
+
+export interface HomeV3 {
+  take: TakeDemo;
+  polish: PolishBand;
+  film?: Film;
+  scenes: SceneBand;
+  prompts: PromptBand;
+  ways: WayBand;
+  presets: OutputBand;
+  modes: CompareBand;
+  phone: PhoneBand;
+  more: { label: string; items: { title: string; text: string; link: string }[] };
+  install: InstallBand;
+  faq: Faq;
+  closer: { title: string; body: string; actions: { text: string; link: string; theme: 'brand' | 'alt' }[] };
+}
+
+export type Home = HomeV1 | HomeV2 | HomeV3;
+
+const has = (home: unknown, key: string): boolean => typeof home === 'object' && home !== null && key in home;
+
 export function isV2(home: unknown): home is HomeV2 {
-  return typeof home === 'object' && home !== null && 'scene' in home;
+  return has(home, 'scene') && !has(home, 'take');
+}
+
+/** Whether a page uses the keyboard layout. */
+export function isV3(home: unknown): home is HomeV3 {
+  return has(home, 'take');
 }
 
 // ---- Checks ------------------------------------------------------------------------------
@@ -712,11 +886,132 @@ const HOME_V2: Check = obj({
   }),
 });
 
+const overlay = obj({ src: str(), dark: str(true), width: num, height: num, alt: str(), wave: oneOf(WAVES, true) });
+const sceneApps = list(obj({ name: str(), mark: oneOf(SCENE_APP_MARKS, true), icon: oneOf(ICONS, true) }));
+const words = { name: str(), title: str(), text: str() };
+const sceneTake = obj({ ...words, said: str(), live: overlay, done: overlay });
+const seconds: Check = (v, path, problems) => {
+  if (typeof v !== 'number' || !Number.isFinite(v) || v < 0) problems.push(`${path}: expected a number of seconds`);
+};
+
+const HOME_V3: Check = obj({
+  take: obj({
+    voice: oneOf(VOICES),
+    still: overlay,
+    frames: obj({ src: str(), dark: str(), at: list(seconds, 2) }),
+    key: str(),
+    hints: obj({ start: str(), stop: str(), again: str() }),
+    caption: str(),
+  }),
+  polish: obj({
+    title: str(),
+    intro: str(),
+    labels: obj({ said: str(), written: str() }),
+    said: str(),
+    written: str(),
+    tally: str(),
+    examples: list(obj({ where: str(), said: str(), written: str() })),
+    note: str(true),
+  }),
+  film: optional(
+    obj({
+      title: str(),
+      src: str(),
+      poster: str(true),
+      portrait: optional(obj({ src: str(), poster: str(true) })),
+      play: str(),
+      link: str(),
+      caption: str(),
+      failed: str(),
+    }),
+  ),
+  scenes: obj({
+    label: str(),
+    labels: obj({ live: str(), done: str() }),
+    ask: obj({ ...words, cases: list(obj({ label: str(), selection: str(), code: optional(bool), done: overlay })) }),
+    translate: sceneTake,
+    agents: sceneTake,
+    themes: obj({ ...words, items: list(obj({ name: str(), image: img }), 2) }),
+  }),
+  prompts: obj({
+    title: str(),
+    intro: str(),
+    labels: obj({ said: str() }),
+    examples: list(obj({ said: str(), label: str(), written: str(), list: optionalList(str()) })),
+    columns: list(obj({ title: str(), text: str(), apps: optional(sceneApps), link: str(true), linkText: str(true) })),
+    note: str(true),
+  }),
+  ways: obj({
+    title: str(),
+    label: str(),
+    alt: str(),
+    items: list(obj({ name: str(), way: oneOf(WAVES), text: str(), done: overlay }), 2),
+    note: str(true),
+  }),
+  presets: obj({
+    title: str(),
+    intro: str(),
+    label: str(),
+    saidLabel: str(),
+    said: str(),
+    outputs: list(obj({ name: str(), label: str(), text: str(), lang: str(true) }), 2),
+    scenes: list(obj({ title: str(), text: str(), apps: sceneApps })),
+    note: str(true),
+  }),
+  modes: obj({
+    title: str(),
+    intro: str(),
+    columns: list(obj({ name: str(), tag: str(true) }), 2),
+    rows: list(obj({ name: str(), cells: list(str(), 2) })),
+    vendors: obj({ title: str(), items: list(obj({ name: str(), mark: oneOf(MARKS, true), icon: oneOf(ICONS, true) })) }),
+    note: str(true),
+  }),
+  phone: obj({ title: str(), intro: str(), image: img, narrow: optional(img), caption: str(), items: list(obj({ title: str(), text: str() })) }),
+  more: obj({ label: str(), items: list(obj({ title: str(), text: str(), link: str() })) }),
+  install: obj({ title: str(), cards: list(obj({ name: str(), lines: list(str()) })), note: str(true) }),
+  faq: obj({ title: str(), intro: str(true), items: list(obj({ q: str(), a: str() })) }),
+  closer: obj({
+    title: str(),
+    body: str(),
+    actions: list(obj({ text: str(), link: str(), theme: oneOf(['brand', 'alt']) })),
+  }),
+});
+
+/** What the lists of the keyboard layout owe each other. */
+function checkV3(home: HomeV3, problems: string[]): void {
+  home.take?.frames?.at?.forEach((at, i, all) => {
+    if (i > 0 && at < (all[i - 1] ?? 0)) problems.push(`home.take.frames.at[${i}]: earlier than the frame before it`);
+  });
+  home.modes?.rows?.forEach((row, i) => {
+    if (row?.cells?.length !== home.modes.columns?.length) {
+      problems.push(`home.modes.rows[${i}].cells: expected ${home.modes.columns?.length} cells, one per column`);
+    }
+  });
+  home.prompts?.columns?.forEach((column, i) => {
+    if ((column?.link === undefined) !== (column?.linkText === undefined)) {
+      problems.push(`home.prompts.columns[${i}]: give a link and its linkText together`);
+    }
+  });
+  const apps = [
+    ...(home.prompts?.columns ?? []).map((column, i) => ({ list: column?.apps, path: `home.prompts.columns[${i}].apps` })),
+    ...(home.presets?.scenes ?? []).map((scene, i) => ({ list: scene?.apps, path: `home.presets.scenes[${i}].apps` })),
+    { list: home.modes?.vendors?.items, path: 'home.modes.vendors.items' },
+  ];
+  for (const { list: items, path } of apps) {
+    items?.forEach((item, i) => {
+      if (item?.mark !== undefined && item?.icon !== undefined) problems.push(`${path}[${i}]: give a mark or an icon, not both`);
+    });
+  }
+}
+
 /** Throws, listing every problem at once, when `frontmatter.home` does not match {@link Home}. */
 export function validateHome(page: string, frontmatter: Record<string, unknown>): void {
   const problems: string[] = [];
   const raw = frontmatter.home;
-  if (isV2(raw)) {
+  if (isV3(raw)) {
+    HOME_V3(raw, 'home', problems);
+    checkV3(raw, problems);
+  } else if (isV2(raw)) {
     HOME_V2(raw, 'home', problems);
     // A voice edit has a selection to act on; a dictation has none.
     raw.pairs?.items?.forEach((pair, i) => {

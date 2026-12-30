@@ -1,8 +1,7 @@
 /*
  * Site-wide rules on top of VitePress's default theme: per-script metrics, the
- * FirLab radius steps (4 / 8 / 12) for everything but buttons, which are pills after
- * OpenAI's developer docs (user request 2026-09-29), links, focus, tables, code and a
- * few guards against horizontal scroll.
+ * FirLab radius steps (4 / 8 / 12) for everything but buttons, which are pills, links,
+ * focus, tables, code and a few guards against horizontal scroll.
  */
 
 html,
@@ -89,9 +88,9 @@ pre {
 }
 
 /* ---- Buttons and links ------------------------------------------------------
-   After OpenAI's developer docs: the primary button is solid ink (inverted in the
-   dark theme), the others a translucent ink fill, both pills; a link is body text in
-   a medium weight with a soft underline that darkens on hover.
+   The primary button is solid ink (inverted in the dark theme), the others are outlined,
+   both pills; a link is body text in a medium weight with a soft underline that darkens
+   on hover.
    VitePress styles these components with scoped selectors (a class plus a data-v
    attribute), so each override leads with `html` to outrank them. */
 
@@ -150,10 +149,8 @@ html .VPNavBarMenuLink.VPNavBarMenuLink.active {
   background: var(--vt-fill);
 }
 
-/* The try page's entry stands out from the other nav items so it can be found from every page
-   (2026-10-12: the plain item did not read as something to try): bold ink, after the logo's three
-   bars and cursor. Until 2026-10-24 it was an outlined pill with a microphone, the reference's
-   look; it now has no frame, like the rest of the menu. */
+/* The try page's entry stands out from the other nav items, so it can be found from every page:
+   bold ink after a small waveform and a text cursor, without a frame like the rest of the menu. */
 html .VPNavBarMenuLink.VPNavBarMenuLink[href$='/guide/try'],
 html .VPNavScreenMenuLink[href$='/guide/try'] {
   display: inline-flex;
@@ -184,13 +181,12 @@ html .VPNavScreenMenuLink[href$='/guide/try']::before,
   mask: var(--vt-wave) center / contain no-repeat;
 }
 :root {
-  /* The logo's mark: three bars and the cursor after them. */
+  /* Three bars of a waveform and the text cursor after them. */
   --vt-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M4 10v4M8.5 6.5v11M13 9v6'/%3E%3Cpath d='M19.5 4v16' stroke-width='2'/%3E%3C/svg%3E");
 }
 
 /* The menu as plain words on the bar, the page you are in marked by a 2 px ink line along the
-   bar's lower edge (2026-10-24, the owner: the pill group of design A was too close to the
-   reference's). No frame and no fill: hover darkens the word and draws the line in the rule
+   bar's lower edge. No frame and no fill: hover darkens the word and draws the line in the rule
    colour. Where the nav bar shows the actions (NavActions.vue), the try item steps aside.
    VitePress puts `VPNavBarMenuGroup` on the flyout's own root. */
 @media (min-width: 768px) {
@@ -396,10 +392,10 @@ html .VPNavScreenMenuLink[href$='/guide/try']::before,
 }
 
 /* From 768 px the menu joins the bar. With the menu and the actions beside it on the home page
-   (design A, 2026-10-23; plain words since 2026-10-24), the full search field fits only from 1380 px
-   (measured in English, the longer menu: 1100 px beside a sidebar ended 40 px past the window
-   with the field, 1280 px 37 px). Below that the search button shows its icon alone, and at
-   768–959 px the items move closer together (at 768 px the bar ended 15 px past the window). */
+   the full search field fits only from 1380 px (measured in English, the longer menu: 1100 px
+   beside a sidebar ended 40 px past the window with the field, 1280 px 37 px). Below that the
+   search button shows its icon alone, and at 768–959 px the items move closer together (at 768 px
+   the bar ended 15 px past the window). */
 @media (min-width: 768px) and (max-width: 1379px) {
   .VPNavBar .DocSearch-Button .DocSearch-Button-Placeholder,
   .VPNavBar .DocSearch-Button .DocSearch-Button-Keys {

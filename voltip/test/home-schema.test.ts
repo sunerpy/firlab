@@ -52,7 +52,7 @@ describe("validateHome", () => {
 
 const img = { src: "/screens/a.webp", width: 820, height: 98, alt: "An overlay." };
 
-/** The smallest home frontmatter in the 2026-10 layout (design A): a page that carries `scene`. */
+/** The smallest home frontmatter in the scene layout: a page that carries `scene`. */
 function homeV2(extra: Record<string, unknown> = {}) {
   return {
     home: {
@@ -106,13 +106,13 @@ function homeV2(extra: Record<string, unknown> = {}) {
   };
 }
 
-describe("validateHome, 2026-10 layout", () => {
+describe("validateHome, scene layout", () => {
   it("accepts the layout with and without the try band", () => {
     expect(() => validateHome("index.md", homeV2())).not.toThrow();
     expect(() => validateHome("index.md", homeV2({ try: TRY }))).not.toThrow();
   });
 
-  it("is strict: a field of the 2026-09 layout fails on a page in the new one", () => {
+  it("is strict: a field of the first layout fails on a page in this one", () => {
     expect(() => validateHome("index.md", homeV2({ index: { title: "x", groups: [] } }))).toThrow(/home\.index: unknown field/);
   });
 
@@ -140,7 +140,7 @@ describe("validateHome, 2026-10 layout", () => {
     expect(() => validateHome("index.md", chip)).toThrow(/chips\[0\]: give a mark or an icon, not both/);
   });
 
-  it("accepts the modes without their old diagram fields, and with them (2026-10-24 comparison table)", () => {
+  it("accepts the modes without their old diagram fields, and with them", () => {
     const bare = homeV2();
     delete (bare.home.modes as { scope?: string }).scope;
     delete (bare.home.modes.items[0] as { flow?: unknown }).flow;
@@ -160,7 +160,7 @@ describe("validateHome, 2026-10 layout", () => {
     expect(() => validateHome("index.md", keys)).toThrow(/home\.closer\.keys\[1\]: expected a non-empty string/);
   });
 
-  it("accepts the steps of a dictation and the more features, both optional (2026-10-24)", () => {
+  it("accepts the steps of a dictation and the more features, both optional", () => {
     const flow = {
       title: "What happens",
       steps: [
@@ -183,7 +183,7 @@ describe("validateHome, 2026-10 layout", () => {
     expect(() => validateHome("index.md", homeV2({ more: twoProofs }))).toThrow(/home\.more\.items\[0\]: give one of chips, swap, not several/);
   });
 
-  it("takes a scene's apps as marks or icons, with its instruction or words (2026-10-24 scene cards)", () => {
+  it("takes a scene's apps as marks or icons, with its instruction or words", () => {
     const scenes = (items: unknown[]) => ({ title: "Scenes", labels: { preset: "Preset", instruction: "Extra instructions" }, items });
     const cards = homeV2();
     (cards.home.presets as { scenes?: unknown }).scenes = scenes([
@@ -210,7 +210,7 @@ describe("validateHome, 2026-10 layout", () => {
     expect(() => validateHome("index.md", owners)).not.toThrow();
   });
 
-  it("takes a second group of marks for the tools that run inside a scene's apps (2026-10-25 coding agents)", () => {
+  it("takes a second group of marks for the tools that run inside a scene's apps", () => {
     const scenes = (tools: unknown) => ({
       title: "Scenes",
       items: [{ name: "Coding", preset: "Proofread", apps: [{ name: "Warp", mark: "warp" }], tools, instruction: "Keep code." }],
@@ -237,7 +237,121 @@ describe("validateHome, 2026-10 layout", () => {
     expect(() => validateHome("index.md", unknown)).toThrow(/tools\.apps\[0\]\.mark: expected one of/);
   });
 
-  it("still checks the 2026-09 layout on a page without a scene", () => {
+  it("still checks the first layout on a page without a scene", () => {
     expect(() => validateHome("index.md", home({ checks: ["x", "y"] }))).toThrow(/home\.checks: unknown field/);
+  });
+});
+
+const pair = { src: "/screens/a-light.webp", dark: "/screens/a-dark.webp", width: 1320, height: 445, alt: "An overlay." };
+const words = { name: "Translate", title: "Speak one language, write another", text: "Hold two keys." };
+
+/** The smallest home frontmatter of the keyboard layout: a page that carries `take`. */
+function homeV3(extra: Record<string, unknown> = {}) {
+  return {
+    home: {
+      take: {
+        voice: "en",
+        still: { ...pair, wave: "talk" },
+        frames: { src: "/screens/f-light.webp", dark: "/screens/f-dark.webp", at: [0, 0.8, 1.3] },
+        key: "Right Alt, play a sample",
+        hints: { start: "Press", stop: "Press again", again: "Play again" },
+        caption: "A real take.",
+      },
+      polish: {
+        title: "Fillers stay out",
+        intro: "Polish takes them out.",
+        labels: { said: "You said", written: "Written" },
+        said: "~~Um,~~ the text.",
+        written: "The text.",
+        tally: "1 filler",
+        examples: [{ where: "A message", said: "~~uh~~ hi", written: "Hi." }],
+      },
+      film: { title: "The film", src: "/media/f.mp4", play: "Play", link: "Watch", caption: "What it shows.", failed: "Cannot play." },
+      scenes: {
+        label: "Scenes",
+        labels: { live: "Speaking", done: "Written" },
+        ask: { ...words, cases: [{ label: "Select and ask", selection: "Error", code: true, done: pair }] },
+        translate: { ...words, said: "Hello.", live: { ...pair, wave: "translate" }, done: pair },
+        agents: { ...words, said: "Add a test.", live: { ...pair, wave: "talk" }, done: pair },
+        themes: { ...words, items: [{ name: "Light", image: img }, { name: "Dark", image: img }] },
+      },
+      prompts: {
+        title: "Prompts",
+        intro: "Spoken.",
+        labels: { said: "You said" },
+        examples: [{ said: "run cargo test", label: "Written", written: "Run `cargo test`.", list: ["One."] }],
+        columns: [{ title: "Editors", text: "They switch.", apps: [{ name: "Cursor", mark: "cursor" }], link: "/recognition/mcp", linkText: "More" }],
+      },
+      ways: {
+        title: "Two keys",
+        label: "Ways",
+        alt: "The keys.",
+        items: [
+          { name: "Talk", way: "talk", text: "Press.", done: pair },
+          { name: "Ask", way: "ask", text: "Press both.", done: pair },
+        ],
+      },
+      presets: {
+        title: "Presets",
+        intro: "Each writes its own way.",
+        label: "Presets",
+        saidLabel: "You said",
+        said: "um so",
+        outputs: [
+          { name: "Proofread", label: "Fixes typos", text: "So." },
+          { name: "Spanish", label: "Translated", text: "Entonces.", lang: "es" },
+        ],
+        scenes: [{ title: "Chat", text: "Short.", apps: [{ name: "QQ", mark: "qq" }] }],
+      },
+      modes: {
+        title: "Where the voice goes",
+        intro: "Two ways.",
+        columns: [{ name: "Here" }, { name: "Service", tag: "Default" }],
+        rows: [{ name: "Cost", cells: ["Free", "Free"] }],
+        vendors: { title: "Vendors", items: [{ name: "OpenAI", mark: "openai" }] },
+      },
+      phone: { title: "Phone", intro: "Hold to talk.", image: pair, narrow: img, caption: "The page.", items: [{ title: "Pair once", text: "Scan." }] },
+      more: { label: "More", items: [{ title: "Dictionary", text: "Words.", link: "/recognition/dictionary" }] },
+      install: { title: "Install", cards: [{ name: "Windows", lines: ["x64"] }] },
+      faq: { title: "Questions", items: [{ q: "Offline?", a: "Yes." }] },
+      closer: { title: "Download", body: "Free.", actions: [{ text: "Download", link: "/guide/install", theme: "brand" }] },
+      ...extra,
+    },
+  };
+}
+
+describe("validateHome, keyboard layout", () => {
+  it("accepts the layout with and without the film", () => {
+    expect(() => validateHome("index.md", homeV3())).not.toThrow();
+    const { film: _film, ...without } = homeV3().home;
+    expect(() => validateHome("index.md", { home: without })).not.toThrow();
+  });
+
+  it("is strict: bands of another layout and missing bands fail", () => {
+    expect(() => validateHome("index.md", homeV3({ pairs: {} }))).toThrow(/home\.pairs: unknown field/);
+    const { polish: _polish, ...without } = homeV3().home;
+    expect(() => validateHome("index.md", { home: without })).toThrow(/home\.polish: expected an object/);
+  });
+
+  it("names a recording, a waveform and a way it does not have", () => {
+    const bad = homeV3();
+    bad.home.take.voice = "fr";
+    bad.home.take.still.wave = "sing";
+    bad.home.ways.items[0]!.way = "sing";
+    expect(() => validateHome("index.md", bad)).toThrow(/home\.take\.voice: expected one of zh/);
+    expect(() => validateHome("index.md", bad)).toThrow(/home\.take\.still\.wave: expected one of talk/);
+    expect(() => validateHome("index.md", bad)).toThrow(/home\.ways\.items\[0\]\.way: expected one of talk/);
+  });
+
+  it("ties cells to columns, a link to its words, a mark to one picture, and frames to their order", () => {
+    const bad = homeV3();
+    bad.home.modes.rows[0]!.cells = ["Free", "Free", "Free"];
+    delete (bad.home.prompts.columns[0] as { linkText?: string }).linkText;
+    bad.home.presets.scenes[0]!.apps[0] = { name: "QQ", mark: "qq", icon: "plug" } as never;
+    bad.home.take.frames.at = [0, 1.3, 0.8];
+    expect(() => validateHome("index.md", bad)).toThrow(/home\.modes\.rows\[0\]\.cells: expected 2 cells/);
+    expect(() => validateHome("index.md", bad)).toThrow(/home\.prompts\.columns\[0\]: give a link and its linkText together/);
+    expect(() => validateHome("index.md", bad)).toThrow(/home\.presets\.scenes\[0\]\.apps\[0\]: give a mark or an icon, not both/);
+    expect(() => validateHome("index.md", bad)).toThrow(/home\.take\.frames\.at\[2\]: earlier than the frame before it/);
   });
 });

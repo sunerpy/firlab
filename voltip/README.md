@@ -19,13 +19,15 @@ This repository owns the site:
 | `src/zh/dev/`, `src/dev/` | voltip | The Chinese design documents (`docs/*.md`), and a generated English pointer for each |
 | `src/public/screens/`, `src/public/voltip-logo.svg` | voltip | Synced |
 | `src/public/community/` | voltip | Synced when voltip has it: the Telegram and WeChat QR codes of the community page. The WeChat group code expires every 7 days and is replaced in voltip |
+| `src/.vitepress/theme/wave/` | voltip | Synced from `packages/ui/src/wave/`: the code that draws the overlay's waveform, which the home page plays beside its pictures of the overlay |
 | `src/.vitepress/synced.json` | sync script | The commit the content came from; the footer shows it |
 | `src/.vitepress/theme/data/presets-builtin.json` | voltip | Synced from `packages/shared/src/fixtures/ipc/`: the app's polish presets, which the try page sends as the system prompt |
 | `src/admin.md` | this repo | The admin page (`AdminStats`); noindex, outside the sitemap and the search |
 | `functions/`, `test/`, `scripts/admin-password.mjs` | this repo | The API of the try page and the admin page, and the apps' update channel (Cloudflare Pages Functions), their tests, and the admin password hasher |
 | `src/.vitepress/` (config, theme, components) | this repo | |
+| `src/public/keyboard/` | this repo | Stills of the home page's keyboard, made by `scripts/keyboard-stills.mjs` with the site's own drawing code (`theme/keyboard/`) |
 | `src/public/{og.svg,og.png,robots.txt,_headers}` | this repo | |
-| `src/public/media/` | this repo | The tutorial videos and their posters (`VideoFigure`). Kept here because a 13 MB render would grow voltip's history on every re-render; H.264 with `+faststart`, each file under Cloudflare Pages' 25 MiB limit |
+| `src/public/media/` | this repo | The tutorial videos and their posters (`VideoFigure`), and the home page's film (below). Kept here because a 13 MB render would grow voltip's history on every re-render; H.264 with `+faststart`, each file under Cloudflare Pages' 25 MiB limit |
 | `scripts/sync-voltip-docs.sh` | this repo | What is synced, and the checks that stop a bad sync |
 | `package.json`, `pnpm-lock.yaml`, `tsconfig.json` | this repo | Build |
 
@@ -71,22 +73,34 @@ install.
 
 ## Design
 
-`DESIGN.md` §10 describes the sub-site's design. The palette is FirLab's (§1) mapped onto
-VitePress's variables in `theme/styles/tokens.css`, with no purple anywhere; buttons and links
-follow OpenAI's developer documentation (ink pills, the second button outlined, body-coloured
-links with a soft underline). Instrument Sans and JetBrains Mono are self-hosted; Chinese uses
-the system fonts.
+`DESIGN.md` §10 describes the sub-site's design. The palette is the app's own light and dark
+themes, mapped onto VitePress's variables in `theme/styles/tokens.css`. Primary actions use a dark
+fill, secondary actions an outline. Links have a soft underline. Instrument Sans and JetBrains
+Mono are self-hosted. Most Chinese text uses system fonts. The home page uses Voltip Heading for
+headings and selected examples. See [font credits and licenses](src/public/licenses/fonts.txt).
 
-The home page is design A, "墨白" (2026-10-23): a hero whose picture is a real dictation, then
-full-width bands (`theme/styles/bands.css`), each a component that reads its part of the page's
-`home:` frontmatter. `home-schema.ts` also accepts the earlier layout, told apart by
-`home.scene`, so the theme can deploy before the content that uses it. The nav bar's action
-pills and the footer of the pages without a sidebar come from `themeConfig.vtActions` and
-`themeConfig.vtFooter` in `config/{en,zh}.ts`.
+The home page plays the film in place on the first click. The black key starts a separate
+dictation example. The sections below it (`theme/components/home/`, `theme/styles/page.css`) read
+the page's `home:` frontmatter. Since `home-schema.ts` also accepts the two earlier layouts, publish
+this site first and then the pages in Voltip. The navigation bar buttons and the footer of pages
+without a sidebar come from
+`themeConfig.vtActions` and `themeConfig.vtFooter` in `config/{en,zh}.ts`.
+
+### Home page assets
+
+- **Keyboard stills** in `src/public/keyboard/` appear before the live drawing or when WebGL 2 is
+  unavailable. After changing the keyboard, run `node scripts/keyboard-stills.mjs` and open the
+  printed address in Chrome.
+- **The heading font** of the Chinese page, cut from Noto Sans SC to the characters in use on every
+  build (`config/heading-font.ts`). It is git-ignored. Keep the font notices in
+  `src/public/licenses/fonts.txt` in sync with the three Fontsource packages.
+- **The film** lives in `src/public/media/`. Store `voltip-film-<language>.mp4` and the phone cut
+  `voltip-film-<language>-portrait.mp4` there with a matching `-poster.webp` for each. Use 1080p
+  H.264 with `+faststart`, under 25 MiB per file. The home page picks a cut when playback starts.
+  If the wide file is missing, the build warns and keeps the keyboard demo on its own.
 
 `src/public/og.svg` is the source of `og.png` (1200 × 630). To render it, inline the SVG in a
-page that loads the two fonts from `node_modules/@fontsource-variable/*/files/` and serves
-`/screens/`, open it in Chrome at a 1200 × 630 viewport and take a screenshot.
+page of the site, so that its fonts, `/keyboard/` and the logo load, open it in Chrome at a 1200 × 630 viewport and take a screenshot.
 
 ## Deployment
 

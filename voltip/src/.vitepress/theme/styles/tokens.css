@@ -1,50 +1,40 @@
 /*
- * Voltip documentation palette.
+ * The site's palette: the app's own 明亮 (light) and 暗黑 (dark) themes, so a page and the pictures
+ * of the app on it share their ground. White paper, near-black ink and no brand hue: the logo is
+ * one colour, buttons and links are ink. Colour belongs to what a take does, as in the app (blue
+ * for talk, violet for translation, green for the assistant), and marks things; it is never the
+ * colour of running text. VitePress's own indigo, purple, pink and hero gradient are all remapped
+ * below.
  *
- * FirLab's ramp (firlab/DESIGN.md §1 and §10), which is itself read off the product
- * marks: ink #0B1220, pale #E7EDF5, orange #F97316 — the Voltip icon's own three
- * values — plus teal #14B8A6 and slate #64748B. Nothing on this site is purple:
- * VitePress's indigo (its default brand), purple ("important" blocks), sponsor pink
- * and hero gradient are all remapped below.
+ * The primary button is ink on paper, inverted in the dark theme; secondary buttons are outlined;
+ * a link is body text with a soft underline.
  *
- * Buttons and links follow OpenAI's developer docs (user request 2026-09-29): the
- * primary button is ink on paper, inverted in the dark theme; secondary buttons are
- * outlined (design A, 2026-10-23; a translucent ink fill before); links are body-coloured
- * text with a soft underline. There is no coloured link or button text anywhere.
- *
- * Contrast, measured (WCAG 2.x): every text colour here is at least 4.5:1 on the
- * surfaces it is used on — the lowest is light --vt-ink-400 on --vt-paper-2, 4.87:1.
- * The brand orange #F97316 measures 2.73:1 on paper, so it only ever marks (dots,
- * the logo), never text.
- *
- * Dark ramp: FirLab's measured OKLCH steps (sheet L 18.5, desk 16.7, block 30.3,
- * rule 35.0), plus two surfaces VitePress needs that FirLab has no name for —
- * soft #181C21 (L 22.5) and elevated #1F2329 (L 25.5) — on the same hue and chroma
- * curve (H ≈ 255, C ≈ 0.011).
+ * Contrast, measured (WCAG 2.x): every text colour here is at least 4.5:1 on the surfaces it is
+ * used on. The lowest are --vt-ink-400 on --vt-paper-2, 4.62:1 light and 5.51:1 dark.
  */
 
 :root {
-  --vt-ink-900: #0b1220;
-  --vt-ink-700: #1e293b;
-  --vt-ink-500: #475569;
-  --vt-ink-400: #5b6779;
+  --vt-ink-900: #0b0d14;
+  --vt-ink-700: #262a36;
+  --vt-ink-500: #4a5164;
+  --vt-ink-400: #626a7d;
 
-  --vt-paper-0: #fbfcfe; /* the sheet: where the words sit */
-  --vt-paper-1: #f3f6fa; /* the desk: sidebar, code blocks */
-  --vt-paper-soft: #eef2f7;
+  --vt-paper-0: #ffffff; /* the sheet: where the words sit */
+  --vt-paper-1: #f3f6fd; /* the desk: sidebar, code blocks */
+  --vt-paper-soft: #f3f6fd;
   --vt-paper-elv: #ffffff;
-  --vt-paper-2: #e7edf5; /* blocks, inline code, row hover */
-  --vt-rule: #dce4ee;
+  --vt-paper-2: #e9edf7; /* blocks, inline code, row hover */
+  --vt-rule: #e4e7ef;
 
   /* The primary button, active navigation and the focus ring: ink, never a hue. */
   --vt-accent: var(--vt-ink-900);
   --vt-accent-hover: var(--vt-ink-700);
   --vt-accent-ink: #ffffff; /* text on the accent */
-  --vt-link-line: rgb(11 18 32 / 0.3); /* a link's underline at rest */
-  --vt-fill: rgb(11 18 32 / 0.06); /* secondary buttons, the active sidebar row */
-  --vt-fill-hover: rgb(11 18 32 / 0.1);
-  --vt-mark: #f97316; /* marks only, never text */
-  --vt-mark-soft: rgb(249 115 22 / 0.12);
+  --vt-link-line: rgb(11 13 20 / 0.3); /* a link's underline at rest */
+  --vt-fill: rgb(11 13 20 / 0.06); /* secondary buttons, the active sidebar row */
+  --vt-fill-hover: rgb(11 13 20 / 0.1);
+  --vt-mark: #0266d7; /* marks only, never text */
+  --vt-mark-soft: #e3efff;
   --vt-live: #0d6b64; /* "available" */
   --vt-live-mark: #14b8a6;
   --vt-live-soft: rgb(20 184 166 / 0.12);
@@ -56,21 +46,35 @@
   --vt-radius-control: 8px;
   --vt-radius-plate: 12px;
   --vt-radius-pill: 999px; /* buttons */
-  --vt-shadow-plate: 0 1px 2px 0 rgb(11 18 32 / 0.05), 0 18px 40px -24px rgb(11 18 32 / 0.28);
-  --vt-shadow-pill: 0 1px 2px 0 rgb(0 0 0 / 0.12), 0 10px 28px -8px rgb(11 18 32 / 0.3);
-  --vt-pill-drop: drop-shadow(0 10px 22px rgb(11 18 32 / 0.22)); /* the hero's overlay captures */
+  --vt-shadow-plate: 0 1px 2px 0 rgb(11 13 20 / 0.05), 0 18px 40px -24px rgb(11 13 20 / 0.28);
+  --vt-shadow-pill: 0 1px 2px 0 rgb(0 0 0 / 0.12), 0 10px 28px -8px rgb(11 13 20 / 0.3);
+  --vt-pill-drop: drop-shadow(0 10px 22px rgb(11 13 20 / 0.22)); /* the hero's overlay captures */
 
-  /* The 2026-10 home page (DESIGN.md §10, design A). */
-  --vt-rule-strong: #cfd8e3; /* outlined buttons, connector lines, the nav group's edge */
+  /* Bands of the home page. */
+  --vt-rule-strong: #c1c6d4; /* outlined buttons, connector lines */
   --vt-band: var(--vt-paper-1); /* every other band of the home page */
-  --vt-shadow-card: 0 1px 2px 0 rgb(11 18 32 / 0.05), 0 1px 1px 0 rgb(11 18 32 / 0.02);
+  --vt-shadow-card: 0 1px 2px 0 rgb(11 13 20 / 0.05), 0 1px 1px 0 rgb(11 13 20 / 0.02);
   /* What was said, drawn dark in both themes so it reads as the voice beside the typed text. */
-  --vt-said-bg: #0e1524;
+  --vt-said-bg: #0b0d14;
   --vt-said-ink: #e8ecf3;
   --vt-said-muted: #9aa5b8;
   --vt-said-edge: transparent;
-  --vt-shadow-said: 0 18px 32px -20px rgb(11 18 32 / 0.6);
+  --vt-shadow-said: 0 18px 32px -20px rgb(11 13 20 / 0.6);
   --vt-scene-plate: var(--vt-paper-soft);
+
+  /* What a take does, as the app colours it: the edge of a mark and its soft ground. */
+  --vt-talk: #0266d7;
+  --vt-talk-soft: #e3efff;
+  --vt-translate: #7846e3;
+  --vt-ask: #087a68;
+  /* Key caps: the top, the side below it and the edge. */
+  --vt-key-top: #ffffff;
+  --vt-key-side: #d5d9e4;
+  --vt-key-line: #c9cedb;
+  --vt-key-side-ink: #454a59; /* the side of a pressed, ink-coloured cap */
+  --vt-shadow-float: drop-shadow(0 18px 30px rgb(11 13 20 / 0.12)); /* the overlay over the keyboard */
+  --vt-shadow-deck: -12px 16px 36px rgb(11 13 20 / 0.18);
+  --vt-line-deck: rgb(11 13 20 / 0.14);
 
   --vt-font-sans:
     'Instrument Sans Variable', 'Instrument Sans', 'PingFang SC', 'Hiragino Sans GB',
@@ -79,6 +83,10 @@
   --vt-font-mono:
     'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo,
     Consolas, 'PingFang SC', 'Microsoft YaHei UI', 'Noto Sans SC', monospace;
+
+  /* Headings and large sentences of the home page: the Latin of Instrument Sans, the hanzi of Noto
+     Sans SC where the page has it (styles/fonts.css, config/heading-font.ts). */
+  --vt-font-heading: 'Voltip Heading', var(--vt-font-sans);
 
   /* Per-script metrics (FirLab §1 "Script-dependent metrics"): hanzi are full-height
      square boxes, so Latin leading and tracking read cramped. */
@@ -91,56 +99,72 @@
   --vt-lh-prose: 1.85;
   --vt-lh-display: 1.22;
   --vt-ls-display: 0.006em;
+
+  /* Full-width quotes and dashes (styles/fonts.css), for Chinese text only. */
+  --vp-font-family-base: 'Punctuation SC', var(--vt-font-sans);
 }
 
 .dark {
-  --vt-ink-900: #eceff3;
-  --vt-ink-700: #d4d8dd;
-  --vt-ink-500: #abb0b7;
-  --vt-ink-400: #9499a0;
+  --vt-ink-900: #f4f5f7;
+  --vt-ink-700: #d9dbe2;
+  --vt-ink-500: #b9bbc4;
+  --vt-ink-400: #a8aab3;
 
-  --vt-paper-0: #101317;
-  --vt-paper-1: #0c0f13;
-  --vt-paper-soft: #181c21;
-  --vt-paper-elv: #1f2329;
-  --vt-paper-2: #2a2f35;
-  --vt-rule: #353b43;
+  --vt-paper-0: #1c1d20;
+  --vt-paper-1: #151619;
+  --vt-paper-soft: #27282c;
+  --vt-paper-elv: #27282c;
+  --vt-paper-2: #313238;
+  --vt-rule: #36373c;
 
-  --vt-accent-ink: #0c0f13;
-  --vt-link-line: rgb(236 239 243 / 0.34);
-  --vt-fill: rgb(236 239 243 / 0.09);
-  --vt-fill-hover: rgb(236 239 243 / 0.14);
-  --vt-mark-soft: rgb(249 115 22 / 0.16);
+  --vt-accent-ink: #16171a;
+  --vt-link-line: rgb(244 245 247 / 0.34);
+  --vt-fill: rgb(244 245 247 / 0.09);
+  --vt-fill-hover: rgb(244 245 247 / 0.14);
+  --vt-mark: #6ea9fd;
+  --vt-mark-soft: #23344f;
   --vt-live: #2dd4bf;
   --vt-live-mark: #2dd4bf;
   --vt-live-soft: rgb(45 212 191 / 0.12);
-  --vt-slate: #9499a0;
-  --vt-slate-soft: rgb(148 153 160 / 0.16);
+  --vt-slate: #a8aab3;
+  --vt-slate-soft: rgb(168 170 179 / 0.16);
 
   --vt-shadow-plate: inset 0 1px 0 0 rgb(255 255 255 / 0.06), 0 18px 40px -24px rgb(0 0 0 / 0.7);
   --vt-shadow-pill: inset 0 1px 0 0 rgb(255 255 255 / 0.06), 0 10px 28px -8px rgb(0 0 0 / 0.6);
   --vt-pill-drop: drop-shadow(0 10px 22px rgb(0 0 0 / 0.5));
 
-  --vt-rule-strong: #4a515b;
+  --vt-rule-strong: #565862;
   --vt-shadow-card: inset 0 1px 0 0 rgb(255 255 255 / 0.04);
-  --vt-said-bg: #0b0e12;
-  --vt-said-ink: #eceff3;
-  --vt-said-muted: #9499a0;
-  --vt-said-edge: #353b43;
+  --vt-said-bg: #0d0e10;
+  --vt-said-ink: #f4f5f7;
+  --vt-said-muted: #a8aab3;
+  --vt-said-edge: #36373c;
   --vt-shadow-said: none;
+
+  --vt-talk: #6ea9fd;
+  --vt-talk-soft: #23344f;
+  --vt-translate: #ad98fd;
+  --vt-ask: #34bea4;
+  --vt-key-top: #34353a;
+  --vt-key-side: #101114;
+  --vt-key-line: #4a4b53;
+  --vt-key-side-ink: #9a9ca8;
+  --vt-shadow-float: drop-shadow(0 18px 30px rgb(0 0 0 / 0.4));
+  --vt-shadow-deck: -12px 16px 36px rgb(0 0 0 / 0.4);
+  --vt-line-deck: rgb(255 255 255 / 0.12);
 }
 
 /* ---- VitePress variables ------------------------------------------------ */
 
 :root {
   --vp-c-white: #ffffff;
-  --vp-c-black: #0b1220;
+  --vp-c-black: #0b0d14;
   --vp-c-neutral: var(--vt-ink-900);
   --vp-c-neutral-inverse: var(--vt-paper-0);
 
-  --vp-c-gray-1: #d5dde8;
-  --vp-c-gray-2: #e2e8f0;
-  --vp-c-gray-3: #ebf0f6;
+  --vp-c-gray-1: #d5d9e4;
+  --vp-c-gray-2: #e4e7ef;
+  --vp-c-gray-3: #eef1f8;
   --vp-c-gray-soft: var(--vt-slate-soft);
 
   /* indigo is VitePress's default brand; purple drives "important" blocks. */
@@ -189,7 +213,7 @@
   --vp-c-warning-soft: var(--vt-mark-soft);
   --vp-c-sponsor: var(--vt-accent);
 
-  --vp-font-family-base: 'Punctuation SC', var(--vt-font-sans);
+  --vp-font-family-base: var(--vt-font-sans);
   --vp-font-family-mono: var(--vt-font-mono);
 
   --vp-button-brand-border: transparent;
@@ -201,7 +225,7 @@
   --vp-button-brand-active-border: transparent;
   --vp-button-brand-active-text: var(--vt-accent-ink);
   --vp-button-brand-active-bg: var(--vt-accent-hover);
-  /* Secondary buttons are outlined pills (design A, 2026-10-23); until then a translucent fill. */
+  /* Secondary buttons are outlined pills. */
   --vp-button-alt-border: var(--vt-rule-strong);
   --vp-button-alt-text: var(--vt-ink-900);
   --vp-button-alt-bg: transparent;
@@ -229,8 +253,8 @@
 }
 
 .dark {
-  --vp-c-gray-1: #4a515b;
-  --vp-c-gray-2: #3a4048;
-  --vp-c-gray-3: #2a2f35;
+  --vp-c-gray-1: #4a4b53;
+  --vp-c-gray-2: #3c3d43;
+  --vp-c-gray-3: #313238;
   --vp-code-block-bg: var(--vt-paper-1);
 }
