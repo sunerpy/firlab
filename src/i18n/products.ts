@@ -221,7 +221,7 @@ export const products: Product[] = [
     id: 'voltip',
     name: 'Voltip',
     category: 'desktop',
-    platforms: ['windows', 'macos', 'linux'],
+    platforms: ['windows', 'macos', 'linux', 'android'],
     status: 'early',
     version: VOLTIP_VERSION,
     released: VOLTIP_RELEASED,
@@ -229,8 +229,8 @@ export const products: Product[] = [
     repo: 'https://github.com/sunerpy/voltip',
     page: { site: { 'zh-cn': `${VOLTIP_SITE}/zh/`, en: `${VOLTIP_SITE}/` } },
     tagline: {
-      'zh-cn': '按住快捷键说话，松开后文字输入到光标处。可以用本机模型识别，也可以用云端服务。',
-      en: 'Hold a shortcut and speak; the text is typed at your cursor. Recognition runs on a local model or a cloud service.',
+      'zh-cn': '按一下说话，再按一下，文字就写在光标处。电脑可选本地或云端识别，手机可单独听写。',
+      en: 'Tap a key to speak and again to type at the cursor. Choose local or cloud recognition on desktop, or dictate on Android.',
     },
   },
   {
