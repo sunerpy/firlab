@@ -48,8 +48,8 @@ export const AGENTLENS_RELEASED = '2026-08-13';
 export const VOLTIP_VERSION = 'v0.4.0';
 export const VOLTIP_RELEASED = '2026-12-30';
 
-export const LOCKRA_VERSION = 'v0.19.0';
-export const LOCKRA_RELEASED = '2026-12-24';
+export const LOCKRA_VERSION = 'v0.20.0';
+export const LOCKRA_RELEASED = '2026-12-30';
 
 export const winerVersion = 'v0.0.31';
 export const winerReleased = '2026-12-22';
