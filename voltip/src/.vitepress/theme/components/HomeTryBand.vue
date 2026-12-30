@@ -1,17 +1,17 @@
 <script setup lang="ts">
 /**
- * The band under the hero that leads to the try page (design B, 2026-10-12): a microphone, what
+ * The band under the hero that leads to the try page: a microphone, what
  * the page offers, a heard → polished sample and the button, all one target. The words come from
  * the page's `home.try` frontmatter; without it nothing renders. The heard sample may strike out
  * the words polish drops (`~~嗯那个~~`, components/inline.ts).
  */
 import { computed } from 'vue';
 import { useData } from 'vitepress';
-import type { Home } from '../data/home-schema';
+import type { HomeV1, HomeV2 } from '../data/home-schema';
 import { inline } from './inline';
 
 const { frontmatter } = useData();
-const band = computed(() => (frontmatter.value.home as Home | undefined)?.try);
+const band = computed(() => (frontmatter.value.home as HomeV1 | HomeV2 | undefined)?.try);
 </script>
 
 <template>

@@ -40,3 +40,22 @@ export function inline(text: string, withBase: (path: string) => string = (path)
     })
     .replace(/\n/g, '<br>');
 }
+
+/** A heading that breaks where a `|` stands, and nowhere else inside its words if it can help it. */
+export function heading(text: string): string {
+  return inline(text).replace(/\|/g, '<wbr>');
+}
+
+/** Text with `code` between backticks. */
+export function coded(text: string): string {
+  return escapeHtml(text).replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+
+/** The words of a sentence with `~~struck~~` parts, in order, for a component that draws the
+ *  strokes one after another. */
+export function struck(text: string): { text: string; gone: boolean }[] {
+  return text
+    .split('~~')
+    .map((part, i) => ({ text: part, gone: i % 2 === 1 }))
+    .filter((part) => part.text !== '');
+}

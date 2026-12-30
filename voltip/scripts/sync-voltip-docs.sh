@@ -75,10 +75,19 @@ PUBLIC_FILES=(voltip-logo.svg)
 PRESETS_SRC="$VOLTIP_ROOT/packages/shared/src/fixtures/ipc/presets-builtin.json"
 PRESETS_DEST="$SITE_ROOT/src/.vitepress/theme/data/presets-builtin.json"
 
+# The drawing code of the app's waveform. The home page draws the waveform into its pictures of the
+# overlay and moves the keyboard's keys with it, with the app's own functions rather than a copy
+# kept by hand (theme/wave/ is replaced by every sync). Only the files that draw: the React parts
+# stay behind, and the one import from outside, the list of themes, is pointed at
+# theme/wave-themes.ts.
+WAVE_SRC="$VOLTIP_ROOT/packages/ui/src/wave"
+WAVE_DEST="$SITE_ROOT/src/.vitepress/theme/wave"
+WAVE_FILES=(colour.ts loudness.ts paint.ts palette.ts row.ts styles.ts tinted.ts)
+
 # Components a page may use: the ones src/.vitepress/theme/index.ts registers, plus
 # VitePress's own Badge. An unknown tag would render as an empty custom element with
 # only a console warning, so it fails the sync instead.
-ALLOWED_COMPONENTS=(Badge HomeIndex HomeSteps SplitBlock HomePlatforms HomeModels HomePrivacy HomeRoadmap HomePairs HomeFlow HomePresets HomeModes HomeMore HomePhone HomeFaq HomeCloser ScreenFigure StatusTag VideoFigure QrCode TryVoltip)
+ALLOWED_COMPONENTS=(Badge HomeIndex HomeSteps SplitBlock HomePlatforms HomeModels HomePrivacy HomeRoadmap HomePairs HomeFlow HomePresets HomeModes HomeMore HomePhone HomeFaq HomeCloser HomePage ScreenFigure StatusTag VideoFigure QrCode TryVoltip)
 
 fail=0
 problem() {
@@ -117,6 +126,20 @@ sys.exit(0 if ok else 1)
 ' "$PRESETS_SRC"; then
   problem "packages/shared/src/fixtures/ipc/presets-builtin.json is not a list of {id, prompt}"
 fi
+for file in "${WAVE_FILES[@]}"; do
+  if [ ! -f "$WAVE_SRC/$file" ]; then
+    problem "expected file packages/ui/src/wave/$file is missing"
+    continue
+  fi
+  while IFS= read -r module; do
+    case "$module" in
+      @voltip/shared) ;;
+      ./*) [[ " ${WAVE_FILES[*]} " == *" ${module#./}.ts "* ]] ||
+        problem "packages/ui/src/wave/$file imports $module, which is not in WAVE_FILES" ;;
+      *) problem "packages/ui/src/wave/$file imports $module, which the site does not have" ;;
+    esac
+  done < <(grep -oP "from \"\K[^\"]+" "$WAVE_SRC/$file" | sort -u)
+done
 [ "$fail" -eq 0 ] || exit 1
 
 # Every page exists in both languages, at the same path.
@@ -252,6 +275,13 @@ done
 
 cp "$PRESETS_SRC" "$PRESETS_DEST"
 printf '  %-14s ok\n' "presets"
+
+rm -rf "$WAVE_DEST"
+mkdir -p "$WAVE_DEST"
+for file in "${WAVE_FILES[@]}"; do
+  sed 's#from "@voltip/shared"#from "../wave-themes"#' "$WAVE_SRC/$file" >"$WAVE_DEST/$file"
+done
+printf '  %-14s %s files\n' "wave" "${#WAVE_FILES[@]}"
 
 # A stamp so a stale sync is visible on the site (the footer shows the commit).
 # Recorded as data, not prose. A second run from the same commit keeps the old time,

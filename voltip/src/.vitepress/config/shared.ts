@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig, type HeadConfig } from 'vitepress';
 import { inlineLinks } from '../theme/components/inline';
 import { validateHome } from '../theme/data/home-schema';
+import { keepExistingFilm } from './film';
+import { headingFont } from './heading-font';
 
 const HOST = 'https://voltip.firlab.app';
 
@@ -35,7 +37,7 @@ function pageUrl(relativePath: string): string {
 
 /**
  * vitesse-light and vitesse-dark, with every token colour below 4.5:1 on this site's code
- * background (#F3F6FA light, #0C0F13 dark) moved to the nearest colour of the same hue that
+ * background (#F3F6FD light, #151619 dark) moved to the nearest colour of the same hue that
  * reaches 4.6:1 (OKLCH lightness, chroma reduced only where the colour left the sRGB gamut;
  * translucent colours flattened on the background first). Measured on every code block of
  * the built site; Lighthouse flagged #998418 at 3.41:1.
@@ -56,10 +58,10 @@ const CODE_CONTRAST: Record<'light' | 'dark', Record<string, string>> = {
     '#2F798A': '#2E7889',
   },
   dark: {
-    '#666666': '#7C7C7C',
-    '#C98A7D77': '#947571',
-    '#758575DD': '#718072',
-    '#B8A96577': '#827D5E',
+    '#666666': '#818181',
+    '#C98A7D77': '#997975',
+    '#758575DD': '#768577',
+    '#B8A96577': '#878263',
   },
 };
 
@@ -80,6 +82,7 @@ export const shared = defineConfig({
   srcExclude: ['README.md'],
 
   vite: {
+    plugins: [headingFont()],
     resolve: {
       // VitePress's home layout has no main landmark; theme/components/HomeMain.vue is the
       // same component with a <main> root (VitePress's documented way to override one).
@@ -109,8 +112,24 @@ export const shared = defineConfig({
     theme: { light: 'vitesse-light', dark: 'vitesse-dark' },
     // The design documents are plain GitHub Markdown and write `Processing{transcribing
     // → refining?}` in tables; markdown-it-attrs would read a trailing `{…}` as HTML
-    // attributes and break the page. No page on this site uses `{#id}` or `{.class}`.
+    // attributes and break the page. Provider and FAQ headings need explicit ids only.
     attrs: { disable: true },
+    config(md) {
+      // The anchor plugin reads the heading's id and uses the inline text for its accessible name.
+      md.core.ruler.before('anchor', 'voltip:heading-id', ({ tokens }) => {
+        for (const [i, heading] of tokens.entries()) {
+          if (heading.type !== 'heading_open' || heading.attrGet('id') !== null) continue;
+          const title = tokens[i + 1];
+          const last = title?.children?.at(-1);
+          if (title?.type !== 'inline' || last?.type !== 'text') continue;
+          const suffix = /[ \t]+\{#([A-Za-z][\w-]*)\}$/.exec(title.content);
+          if (!suffix?.[1] || !last.content.endsWith(suffix[0])) continue;
+          heading.attrSet('id', suffix[1]);
+          title.content = title.content.slice(0, suffix.index);
+          last.content = last.content.slice(0, -suffix[0].length);
+        }
+      });
+    },
     codeTransformers: [
       {
         name: 'voltip:code-contrast',
@@ -129,8 +148,8 @@ export const shared = defineConfig({
 
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/voltip-logo.svg' }],
-    ['meta', { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#F3F6FA' }],
-    ['meta', { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#0C0F13' }],
+    ['meta', { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#FFFFFF' }],
+    ['meta', { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#1C1D20' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'Voltip' }],
     ['meta', { property: 'og:image', content: `${HOST}/og.png` }],
@@ -145,6 +164,7 @@ export const shared = defineConfig({
   transformPageData(pageData) {
     if (pageData.relativePath === 'index.md' || pageData.relativePath === 'zh/index.md') {
       validateHome(pageData.relativePath, pageData.frontmatter);
+      keepExistingFilm(pageData.relativePath, pageData.frontmatter.home, isPublicFile);
       frontmatterLinks.set(pageData.relativePath, collectLinks([pageData.frontmatter.hero, pageData.frontmatter.home]));
     }
   },
@@ -166,13 +186,16 @@ export const shared = defineConfig({
   // One canonical URL per page, and hreflang pairs between the two languages. The
   // design documents exist only in Chinese: the Chinese page is canonical and the
   // English placeholder declares no alternate.
-  transformHead({ pageData }) {
+  transformHead({ pageData, assets }) {
     if (pageData.isNotFound) return [];
     const rel = pageData.relativePath;
     // The English design-document pointers and the admin page are noindex: no canonical, no
     // alternates.
     if (rel.startsWith('dev/') || rel === 'admin.md') return [];
     const head: HeadConfig[] = [['link', { rel: 'canonical', href: pageUrl(rel) }]];
+    // The headline of the Chinese home page would otherwise change its face once the font is there.
+    const heading = rel === 'zh/index.md' && assets.find((asset) => /heading-sc\..*woff2$/.test(asset));
+    if (heading) head.push(['link', { rel: 'preload', href: heading, as: 'font', type: 'font/woff2', crossorigin: '' }]);
     const base = rel.startsWith('zh/') ? rel.slice(3) : rel;
     if (base.startsWith('dev/')) return head;
     head.push(
@@ -184,7 +207,6 @@ export const shared = defineConfig({
   },
 
   themeConfig: {
-    logo: { src: '/voltip-logo.svg', alt: '' },
     externalLinkIcon: true,
 
     socialLinks: [{ icon: 'github', link: 'https://github.com/sunerpy/voltip' }],
