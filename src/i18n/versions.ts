@@ -45,8 +45,8 @@ export const godotmcpReleased = '2026-11-09';
 export const AGENTLENS_VERSION = 'v0.0.7';
 export const AGENTLENS_RELEASED = '2026-08-13';
 
-export const VOLTIP_VERSION = 'v0.3.3';
-export const VOLTIP_RELEASED = '2026-12-03';
+export const VOLTIP_VERSION = 'v0.4.0';
+export const VOLTIP_RELEASED = '2026-12-30';
 
 export const LOCKRA_VERSION = 'v0.19.0';
 export const LOCKRA_RELEASED = '2026-12-24';
