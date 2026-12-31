@@ -27,8 +27,8 @@
  * the two.
  */
 
-export const pttoolsVersion = 'v1.6.1';
-export const pttoolsReleased = '2026-12-27';
+export const pttoolsVersion = 'v1.6.2';
+export const pttoolsReleased = '2026-12-31';
 
 export const codegraphVersion = 'v0.59.0';
 export const codegraphReleased = '2026-12-25';
